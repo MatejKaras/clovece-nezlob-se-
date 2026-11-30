@@ -1,0 +1,4612 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BUSY WEEK CHALLENGE – Souboj nabitých týdnů</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF8F4;
+      --bg-paper: #FFFFFF;
+      --bg-warm: #F3EFE6;
+      --sage: #2E5A4C;
+      --sage-light: #E8F1EE;
+      --sage-dark: #214237;
+      --terracotta: #C86D51;
+      --terracotta-light: #FAEDE8;
+      --navy: #1F2D3D;
+      --navy-muted: #4A5B6E;
+      --gold: #C9A24B;
+      --gold-light: #FBF5E6;
+      --gold-dark: #9B7829;
+      --border-soft: #E3DDD1;
+
+      --cat-blue: #2B5B84;
+      --cat-blue-bg: #EBF3F9;
+      --cat-green: #2E5A4C;
+      --cat-green-bg: #E8F2EE;
+      --cat-yellow: #B8831E;
+      --cat-yellow-bg: #FDF5E3;
+      --cat-purple: #6A497A;
+      --cat-purple-bg: #F3ECF7;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(31, 45, 61, 0.06);
+      --shadow-md: 0 8px 24px rgba(31, 45, 61, 0.09);
+      --shadow-lg: 0 18px 45px rgba(31, 45, 61, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-y: auto;
+      padding-bottom: 80px;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(rgba(201, 162, 75, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--navy);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(15px, 1.15vw, 18px);
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin-top: 0;
+      color: var(--navy);
+    }
+
+    button {
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* TOP NAVIGATION BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sage), var(--navy));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--navy-muted);
+      font-weight: 500;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lesson-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .lesson-timer-pill.warning {
+      border-color: var(--terracotta);
+      background: var(--terracotta-light);
+      color: var(--terracotta);
+    }
+
+    .mini-icon-btn {
+      background: transparent;
+      color: var(--navy);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--bg-warm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: clamp(0.88rem, 1vw, 0.98rem);
+      line-height: 1.2;
+    }
+
+    .btn-outline {
+      background: var(--bg-paper);
+      color: var(--navy);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background: var(--bg-warm);
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(46, 90, 76, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D2AC53, #B28A30);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(178, 138, 48, 0.28);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: #fff;
+    }
+
+    .btn-terracotta:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      filter: brightness(1.12);
+    }
+
+    .container {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 20px 22px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== PHASE 1: LOBBY ==================== */
+    .lobby-hero {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3vw, 38px);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+      border-top: 6px solid var(--sage);
+    }
+
+    .lobby-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .lobby-header h1 {
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .lobby-header p {
+      font-size: clamp(1rem, 1.3vw, 1.18rem);
+      color: var(--navy-muted);
+      margin: 0;
+    }
+
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .lobby-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+
+    .setup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--navy-muted);
+    }
+
+    .count-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .count-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .count-pill.selected {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .mode-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    .mode-btn.selected {
+      background: var(--sage-light);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .players-setup-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .player-setup-row {
+      display: grid;
+      grid-template-columns: 48px 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .player-setup-row {
+        grid-template-columns: 44px 1fr;
+      }
+    }
+
+    .pawn-preview {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .player-name-input {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fff;
+      width: 100%;
+    }
+
+    .player-name-input:focus {
+      outline: none;
+      border-color: var(--sage);
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .color-swatch.selected {
+      transform: scale(1.18);
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--navy);
+    }
+
+    .symbol-select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-soft);
+      background: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .cheatsheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cheat-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border-left: 5px solid transparent;
+    }
+
+    .cheat-blue { background: var(--cat-blue-bg); border-left-color: var(--cat-blue); }
+    .cheat-green { background: var(--cat-green-bg); border-left-color: var(--cat-green); }
+    .cheat-yellow { background: var(--cat-yellow-bg); border-left-color: var(--cat-yellow); }
+    .cheat-purple { background: var(--cat-purple-bg); border-left-color: var(--cat-purple); }
+
+    .cheat-item strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+
+    .cheat-item span {
+      font-size: 0.88rem;
+      color: var(--navy-muted);
+    }
+
+    .lifeline-guide {
+      background: var(--gold-light);
+      border: 1.5px solid rgba(201, 162, 75, 0.45);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .lifeline-guide h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--gold-dark);
+    }
+
+    .lifeline-guide ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    .lifeline-guide li {
+      margin-bottom: 5px;
+    }
+
+    .start-cta-wrap {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .btn-start-big {
+      padding: 16px 34px;
+      font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+      border-radius: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ==================== PHASE 2: GAME BOARD ==================== */
+    .players-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .player-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+
+    .player-card:hover {
+      border-color: var(--navy-muted);
+    }
+
+    .player-card.active-turn {
+      border-color: var(--sage);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F7F4 100%);
+      box-shadow: 0 0 0 3px rgba(46, 90, 76, 0.16), var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .turn-badge {
+      display: inline-block;
+      background: var(--sage);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .player-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .player-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pawn-mini {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-pos-label {
+      font-size: 0.76rem;
+      color: var(--navy-muted);
+    }
+
+    .score-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .score-value {
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: var(--gold-dark);
+      background: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 162, 75, 0.4);
+      white-space: nowrap;
+    }
+
+    .score-adj {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-warm);
+      color: var(--navy-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-adj:hover {
+      background: var(--border-soft);
+      color: var(--navy);
+    }
+
+    .lifelines-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lifeline-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg-warm);
+      color: var(--navy);
+      border: 1px solid var(--border-soft);
+    }
+
+    .lifeline-chip.used {
+      background: #ECEAE5;
+      color: #9A9892;
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    /* ACTION & DICE STRIP */
+    .board-action-bar {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .turn-status-text {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .turn-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+      font-weight: 700;
+    }
+
+    .turn-sub {
+      font-size: 0.9rem;
+      color: var(--navy-muted);
+    }
+
+    .dice-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dice-face {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: var(--bg-cream);
+      border: 2.5px solid var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      box-shadow: 0 4px 0 var(--navy);
+      transition: transform 0.12s ease;
+    }
+
+    .dice-face.rolling {
+      transform: rotate(12deg) scale(1.08);
+      background: var(--gold-light);
+      border-color: var(--gold-dark);
+      color: var(--gold-dark);
+    }
+
+    .btn-roll-dice {
+      padding: 14px 26px;
+      font-size: clamp(1rem, 1.25vw, 1.18rem);
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--terracotta), #B35A3E);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(200, 109, 81, 0.32);
+    }
+
+    .btn-roll-dice:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(200, 109, 81, 0.4);
+    }
+
+    /* WEEKLY PLANNER CALENDAR BOARD */
+    .planner-wrapper {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .planner-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed var(--border-soft);
+    }
+
+    .start-tile-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-warm);
+      border: 2px solid var(--sage);
+      border-radius: 14px;
+      padding: 10px 16px;
+      min-height: 58px;
+      flex-wrap: wrap;
+    }
+
+    .start-label {
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      color: var(--sage-dark);
+    }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy-muted);
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(150px, 1fr));
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    @media (max-width: 1180px) {
+      .calendar-grid {
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      }
+    }
+
+    .day-column {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .day-column.weekend-col {
+      background: linear-gradient(180deg, #FDF9EE 0%, #FAF4E2 100%);
+      border-color: rgba(201, 162, 75, 0.55);
+    }
+
+    .day-header {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border-soft);
+      color: var(--navy);
+    }
+
+    .weekend-col .day-header {
+      color: var(--gold-dark);
+      border-bottom-color: rgba(201, 162, 75, 0.45);
+    }
+
+    .board-tile {
+      border-radius: 12px;
+      padding: 10px 9px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid transparent;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .board-tile.tile-blue {
+      background: var(--cat-blue-bg);
+      border-color: rgba(43, 91, 132, 0.35);
+    }
+
+    .board-tile.tile-green {
+      background: var(--cat-green-bg);
+      border-color: rgba(46, 90, 76, 0.35);
+    }
+
+    .board-tile.tile-yellow {
+      background: var(--cat-yellow-bg);
+      border-color: rgba(184, 131, 30, 0.38);
+    }
+
+    .board-tile.tile-purple {
+      background: var(--cat-purple-bg);
+      border-color: rgba(106, 73, 122, 0.35);
+    }
+
+    .board-tile.highlight-landing {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 3px var(--gold), var(--shadow-md);
+      z-index: 2;
+    }
+
+    .tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .tile-num {
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #fff;
+    }
+
+    .tile-blue .tile-num { background: var(--cat-blue); }
+    .tile-green .tile-num { background: var(--cat-green); }
+    .tile-yellow .tile-num { background: var(--cat-yellow); }
+    .tile-purple .tile-num { background: var(--cat-purple); }
+
+    .tile-part {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-muted);
+    }
+
+    .tile-cat-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .weekend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(135deg, #D5AD51, #B58C2D);
+      color: #fff;
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+      align-self: flex-start;
+      box-shadow: 0 2px 5px rgba(181, 140, 45, 0.3);
+    }
+
+    .pawns-holder {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 32px;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .board-pawn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #fff;
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.28);
+      transition: transform 0.25s ease;
+    }
+
+    .board-pawn.is-active {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 2.5px var(--navy), 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 45, 61, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-paper);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 860px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--border-soft);
+      animation: modalPop 0.24s ease;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header.cat-blue { background: var(--cat-blue); }
+    .modal-header.cat-green { background: var(--cat-green); }
+    .modal-header.cat-yellow { background: var(--cat-yellow); }
+    .modal-header.cat-purple { background: var(--cat-purple); }
+    .modal-header.cat-navy { background: var(--navy); }
+
+    .modal-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      font-weight: 700;
+      margin: 0;
+      color: #fff;
+    }
+
+    .modal-points-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .modal-toolbar {
+      background: var(--bg-warm);
+      padding: 12px 24px;
+      border-bottom: 1.5px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-lifelines {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-lifeline {
+      background: #fff;
+      border: 1.5px solid var(--gold);
+      color: var(--navy);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .btn-lifeline:hover:not(:disabled) {
+      background: var(--gold-light);
+    }
+
+    .btn-lifeline.used {
+      text-decoration: line-through;
+      border-color: #CCC7BD;
+      background: #EFECE6;
+      color: #93908A;
+    }
+
+    .btn-speech {
+      background: var(--navy);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn-speech:hover {
+      background: #2C3E52;
+    }
+
+    .modal-body {
+      padding: 24px 28px;
+    }
+
+    .timer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    .timer-bar-track {
+      flex: 1;
+      height: 12px;
+      background: #E5E0D5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.4s linear, background-color 0.3s ease;
+    }
+
+    .timer-bar-fill.amber { background: #D49A2A; }
+    .timer-bar-fill.danger { background: var(--terracotta); }
+
+    .timer-digits {
+      font-weight: 800;
+      font-size: 1.3rem;
+      min-width: 58px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .challenge-sentence {
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+      text-align: center;
+      background: var(--bg-cream);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      margin-bottom: 20px;
+    }
+
+    .hint-box {
+      display: none;
+      background: var(--gold-light);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .hint-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .keyword-hint-box {
+      display: none;
+      background: var(--cat-blue-bg);
+      border-left: 5px solid var(--cat-blue);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .keyword-hint-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* BLUE OPTIONS */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      padding: 18px 14px;
+      border-radius: 14px;
+      background: #fff;
+      border: 2px solid var(--cat-blue);
+      color: var(--navy);
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--cat-blue-bg);
+      transform: translateY(-2px);
+    }
+
+    .option-btn.correct {
+      background: var(--sage);
+      border-color: var(--sage-dark);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--terracotta);
+      border-color: #9E4B33;
+      color: #fff;
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.2;
+      text-decoration: line-through;
+      pointer-events: none;
+    }
+
+    .feedback-panel {
+      display: none;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-top: 14px;
+      font-size: 1.05rem;
+    }
+
+    .feedback-panel.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-panel.ok {
+      background: var(--sage-light);
+      border: 2px solid var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .feedback-panel.err {
+      background: var(--terracotta-light);
+      border: 2px solid var(--terracotta);
+      color: #7A321D;
+    }
+
+    /* GREEN BUBBLES */
+    .bubbles-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .bubbles-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .builder-bubble {
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      border: 2px solid transparent;
+    }
+
+    .bubble-person {
+      background: var(--cat-blue-bg);
+      border-color: rgba(43, 91, 132, 0.35);
+    }
+
+    .bubble-time {
+      background: var(--cat-yellow-bg);
+      border-color: rgba(184, 131, 30, 0.4);
+    }
+
+    .bubble-activity {
+      background: var(--cat-green-bg);
+      border-color: rgba(46, 90, 76, 0.35);
+    }
+
+    .bubble-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--navy-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .bubble-text {
+      font-size: clamp(1.15rem, 1.6vw, 1.42rem);
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .solution-box {
+      display: none;
+      background: var(--sage-light);
+      border: 2px solid var(--sage);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .solution-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .solution-main {
+      font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-bottom: 6px;
+    }
+
+    .solution-note {
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    /* YELLOW CIRCULAR SVG TIMER */
+    .speak-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .svg-timer-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-timer-wrap svg {
+      transform: rotate(-90deg);
+      width: 170px;
+      height: 170px;
+    }
+
+    .svg-timer-bg {
+      fill: none;
+      stroke: #E8E3D9;
+      stroke-width: 12;
+    }
+
+    .svg-timer-fg {
+      fill: none;
+      stroke: var(--sage);
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.35s ease;
+    }
+
+    .svg-timer-text {
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .speak-post-panel {
+      display: none;
+      background: var(--bg-cream);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 12px;
+    }
+
+    .speak-post-panel.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .followup-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border-soft);
+    }
+
+    .followup-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-followup {
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: #fff;
+      border: 2px solid var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .btn-followup.awarded {
+      background: var(--sage);
+      border-color: var(--sage-dark);
+      color: #fff;
+    }
+
+    /* PURPLE WHOSE CARDS */
+    .whose-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .whose-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .whose-card {
+      background: var(--cat-purple-bg);
+      border: 2px solid rgba(106, 73, 122, 0.35);
+      border-radius: 16px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .whose-emoji {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .whose-item {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .whose-owner {
+      display: inline-block;
+      background: #fff;
+      color: var(--cat-purple);
+      border: 1.5px solid rgba(106, 73, 122, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    /* TEACHER EVALUATION BAR */
+    .eval-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .eval-btn {
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 2px solid transparent;
+    }
+
+    .eval-btn-full {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .eval-btn-full:hover { background: var(--sage-dark); }
+
+    .eval-btn-mid {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    .eval-btn-mid:hover { background: #F5E7C4; }
+
+    .eval-btn-zero {
+      background: var(--terracotta-light);
+      border-color: var(--terracotta);
+      color: #8C3B22;
+    }
+
+    .eval-btn-zero:hover { background: #F4D8CE; }
+
+    .eval-btn.selected-choice {
+      box-shadow: 0 0 0 3px var(--navy);
+      transform: scale(1.03);
+    }
+
+    .modal-footer-next {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* ==================== PHASE 3: SUNDAY JACKPOT ==================== */
+    .jackpot-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 3vw, 34px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .jackpot-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px solid var(--border-soft);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .jackpot-timer-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gold-light);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 18px;
+    }
+
+    .jackpot-clock {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      min-width: 92px;
+      text-align: center;
+    }
+
+    .jackpot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .jackpot-item {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .jackpot-sentence-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .jackpot-sentence {
+      font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .jackpot-fix {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--sage-light);
+      border-left: 5px solid var(--sage);
+      border-radius: 8px;
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    .jackpot-fix.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .jackpot-scoring-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+
+    .jackpot-player-score {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .score-num-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .score-num-btn {
+      flex: 1;
+      height: 40px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .score-num-btn.selected {
+      background: var(--sage);
+      border-color: var(--sage-dark);
+      color: #fff;
+    }
+
+    /* ==================== PHASE 4: WINNER & RECAP ==================== */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      display: none;
+    }
+
+    .winner-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 3.2vw, 40px);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .winner-crown {
+      font-size: 3.5rem;
+      margin-bottom: 6px;
+    }
+
+    .podium-list {
+      max-width: 760px;
+      margin: 22px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .podium-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .podium-row.rank-1 {
+      background: linear-gradient(135deg, #FFFDF5 0%, #FBF0D2 100%);
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .podium-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rank-medal {
+      font-size: 1.7rem;
+      min-width: 38px;
+      text-align: center;
+    }
+
+    .recap-card {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .recap-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+
+    .mistake-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-cream);
+      border-left: 5px solid var(--terracotta);
+      margin-bottom: 12px;
+    }
+
+    .mistake-item.jackpot-recap-item {
+      border-left-color: var(--gold);
+    }
+
+    .mistake-cat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy-muted);
+      margin-bottom: 4px;
+    }
+
+    .mistake-prompt {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .mistake-solution {
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    /* JSON EDITOR MODAL */
+    .json-textarea {
+      width: 100%;
+      min-height: 380px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      padding: 14px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      background: #FAF9F6;
+      color: var(--navy);
+      resize: vertical;
+    }
+
+    /* LAP CHOICE DIALOG */
+    .choice-dialog-card {
+      max-width: 560px;
+      text-align: center;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        color: #000 !important;
+        font-size: 12pt !important;
+      }
+      .topbar,
+      #screen-lobby,
+      #screen-board,
+      #screen-jackpot,
+      .modal-backdrop,
+      #confettiCanvas,
+      .no-print {
+        display: none !important;
+      }
+      #screen-winner {
+        display: block !important;
+      }
+      .winner-card,
+      .recap-card {
+        box-shadow: none !important;
+        border: 1px solid #999 !important;
+        padding: 16px !important;
+        margin-bottom: 16px !important;
+      }
+      .mistake-item {
+        break-inside: avoid;
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        border-left: 4px solid #333 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">📅</div>
+      <div>
+        <div class="brand-title">THE BUSY WEEK CHALLENGE</div>
+        <div class="brand-sub">Souboj nabitých týdnů · Angličtina A1–A2</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="lesson-timer-pill" id="lessonTimerPill" title="Časovač 40minutové lekce">
+        <span>⏱️</span>
+        <span id="lessonTimerDisplay">40:00</span>
+        <button class="mini-icon-btn" id="lessonTimerToggleBtn" onclick="toggleLessonTimer()" title="Spustit / Pozastavit čas lekce">▶️</button>
+        <button class="mini-icon-btn" onclick="resetLessonTimer()" title="Resetovat na 40 min">↺</button>
+      </div>
+
+      <button class="btn btn-gold" id="topJackpotBtn" onclick="openSundayJackpot()" style="display:none;">
+        🏆 Spustit finále: Sunday Jackpot (35. min)
+      </button>
+
+      <button class="btn btn-outline" onclick="openJsonEditor()">
+        📝 Editor otázek (JSON)
+      </button>
+
+      <button class="btn btn-outline" id="soundToggleBtn" onclick="toggleSound()" title="Zapnout / Vypnout zvuky">
+        🔊 Zvuk
+      </button>
+
+      <button class="btn btn-outline" onclick="confirmReturnToLobby()">
+        🔄 Nová hra / Lobby
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== FÁZE 1: LOBBY ==================== -->
+    <section id="screen-lobby" class="screen active">
+      <div class="lobby-hero">
+        <div class="lobby-header">
+          <h1>The Busy Week Challenge</h1>
+          <p>Elegantní týdenní plánovač pro konverzaci, přítomný čas prostý, předložky a rodinnou slovní zásobu</p>
+        </div>
+
+        <div class="lobby-grid">
+          <!-- LEFT: PLAYER & MODE CONFIG -->
+          <div class="panel-card">
+            <h2>👩 Nastavení hráček a průběhu hry</h2>
+
+            <div class="setup-row">
+              <div class="control-group">
+                <label>Počet hráček (2–6)</label>
+                <div class="count-pills" id="playerCountPills"></div>
+              </div>
+
+              <div class="control-group">
+                <label>Režim postupu týdnem</label>
+                <div class="mode-selector">
+                  <button class="mode-btn" id="modeBtn2Rounds" onclick="setGameMode('2rounds')">
+                    🔁 2 kola týdnem
+                  </button>
+                  <button class="mode-btn" id="modeBtnFree" onclick="setGameMode('free')">
+                    ⏳ Volná hra (do 35. min / cíle)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="players-setup-list" id="playersSetupList"></div>
+          </div>
+
+          <!-- RIGHT: VISUAL CHEATSHEET -->
+          <div class="panel-card">
+            <h2>🎨 Rychlý přehled barev a pravidel</h2>
+
+            <div class="cheatsheet-list">
+              <div class="cheat-item cheat-blue">
+                <div>🔵</div>
+                <div>
+                  <strong>Modrá – Preposition &amp; Time Lock (1 ★ · 15 s)</strong>
+                  <span>Vyber správnou předložku nebo tvar slovesa ze 3 možností a přečti celou větu nahlas.</span>
+                </div>
+              </div>
+
+              <div class="cheat-item cheat-green">
+                <div>🟢</div>
+                <div>
+                  <strong>Zelená – Sentence Builder (2 ★ · 30 s)</strong>
+                  <span>Spoj 3 bubliny (Osoba + Čas/Frekvence + Aktivita) do jedné správné anglické věty.</span>
+                </div>
+              </div>
+
+              <div class="cheat-item cheat-yellow">
+                <div>🟡</div>
+                <div>
+                  <strong>Žlutá – Speak for 30 Seconds! (3 ★ + 0,5 ★ za otázky)</strong>
+                  <span>Mluv 30 vteřin na dané téma. Ostatní dámy získají <strong>+0,5 ★</strong> za každou doplňující otázku!</span>
+                </div>
+              </div>
+
+              <div class="cheat-item cheat-purple">
+                <div>🟣</div>
+                <div>
+                  <strong>Fialová – Family Detective / Whose...? (2 ★ · 30 s)</strong>
+                  <span>Poznej člena rodiny z hádanky, nebo popiš 3 předměty pomocí přivlastňovacího <em>'s</em>.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lifeline-guide">
+              <h3>✨ 3 Záchranné žetony (každá hráčka má 1× za hru)</h3>
+              <ul>
+                <li><strong>🎯 50/50:</strong> U modré škrtne 1 špatnou možnost; u ostatních odhalí klíčové slovo / nápovědu.</li>
+                <li><strong>🔄 Výměna otázky:</strong> Vylosuje novou otázku stejné barvy a spustí čas znovu.</li>
+                <li><strong>💡 Nápověda gramatiky:</strong> Zobrazí český tahák ke konkrétnímu pravidlu.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-cta-wrap">
+          <button class="btn btn-primary btn-start-big" onclick="startGameFromLobby()">
+            📅 OTEVŘÍT TÝDENNÍ PLÁN A ZAČÍT HRU
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FÁZE 2: HERNÍ PLÁN ==================== -->
+    <section id="screen-board" class="screen">
+      <!-- TOP PLAYERS BAR -->
+      <div class="players-bar" id="playersBar"></div>
+
+      <!-- TURN & DICE BAR -->
+      <div class="board-action-bar">
+        <div class="turn-status-text">
+          <div id="activePawnDisplay" class="pawn-preview">J</div>
+          <div>
+            <div class="turn-headline" id="turnHeadline">Na tahu je Jana</div>
+            <div class="turn-sub" id="turnSubtext">Hoď kostkou (1–3) a posuň se v týdenním plánu.</div>
+          </div>
+        </div>
+
+        <div class="dice-area">
+          <div class="dice-face" id="diceFace">–</div>
+          <button class="btn btn-roll-dice" id="rollDiceBtn" onclick="rollDice()">
+            🎲 HODIT KOSTKOU (1–3)
+          </button>
+        </div>
+      </div>
+
+      <!-- WEEKLY PLANNER CALENDAR -->
+      <div class="planner-wrapper">
+        <div class="planner-top-row">
+          <div class="start-tile-box" id="tile-0">
+            <span class="start-label">🚩 START</span>
+            <div class="pawns-holder" id="pawns-0"></div>
+          </div>
+
+          <div class="legend-inline">
+            <span class="legend-dot"><span class="dot-swatch" style="background:var(--cat-blue)"></span>Modrá (1 ★)</span>
+            <span class="legend-dot"><span class="dot-swatch" style="background:var(--cat-green)"></span>Zelená (2 ★)</span>
+            <span class="legend-dot"><span class="dot-swatch" style="background:var(--cat-yellow)"></span>Žlutá (3 ★ + otázky)</span>
+            <span class="legend-dot"><span class="dot-swatch" style="background:var(--cat-purple)"></span>Fialová (2 ★)</span>
+            <span class="legend-dot">✨ Weekend Bonus (+1 ★)</span>
+          </div>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FÁZE 3: SUNDAY JACKPOT ==================== -->
+    <section id="screen-jackpot" class="screen">
+      <div class="jackpot-card">
+        <div class="jackpot-header">
+          <div>
+            <h1 style="margin-bottom:6px;">🏆 Velké finále: Sunday Jackpot</h1>
+            <p style="margin:0;color:var(--navy-muted);">
+              Všech 5 vět obsahuje záludnou chybu. Dámy si potichu na papír napíší správné opravy (každá správná věta = <strong>+1 ★</strong>).
+            </p>
+          </div>
+
+          <div class="jackpot-timer-box">
+            <div class="jackpot-clock" id="jackpotClock">03:00</div>
+            <button class="btn btn-primary" id="jackpotTimerBtn" onclick="toggleJackpotTimer()">⏸️ Pauza</button>
+            <button class="btn btn-outline" onclick="resetJackpotTimer()">↺ 3:00</button>
+          </div>
+        </div>
+
+        <div class="jackpot-list" id="jackpotList"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <button class="btn btn-navy" onclick="revealAllJackpotFixes()">
+            🔍 Odhalit správné opravy
+          </button>
+          <button class="btn btn-outline" onclick="returnToBoardFromJackpot()">
+            ← Zpět na herní plán
+          </button>
+        </div>
+
+        <h2 style="font-size:1.35rem;margin-bottom:6px;">⭐ Body z finále pro jednotlivé hráčky (0 až 5 správných vět)</h2>
+        <p style="margin-top:0;color:var(--navy-muted);font-size:0.95rem;">Naklikejte u každé dámy počet správně opravených vět a vyhlaste vítězku týdne.</p>
+
+        <div class="jackpot-scoring-grid" id="jackpotScoringGrid"></div>
+
+        <div style="text-align:center;margin-top:24px;">
+          <button class="btn btn-gold btn-start-big" onclick="finishJackpotAndAnnounceWinner()">
+            🎉 Vyhlásit vítězku týdne!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FÁZE 4: VYHLÁŠENÍ VÍTĚZKY & REKAPITULACE ==================== -->
+    <section id="screen-winner" class="screen">
+      <div class="winner-card">
+        <div class="winner-crown">👑</div>
+        <h1 id="winnerHeadline" style="font-size:clamp(1.9rem,3vw,2.7rem);margin-bottom:8px;">Queen of the Busy Week</h1>
+        <p id="winnerSubtext" style="font-size:1.12rem;color:var(--navy-muted);margin-bottom:16px;">Skvělý výkon celé skupiny!</p>
+
+        <div class="podium-list" id="podiumList"></div>
+
+        <div class="no-print" style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+          <button class="btn btn-primary" onclick="window.print()">
+            🖨️ Vytisknout shrnutí na doma
+          </button>
+          <button class="btn btn-outline" onclick="confirmReturnToLobby()">
+            🔄 Hrát novou hru
+          </button>
+        </div>
+      </div>
+
+      <div class="recap-card">
+        <div class="recap-header">
+          <div>
+            <h2 style="margin-bottom:4px;">📚 Přehled chyb a obtížných vět z dnešní hry</h2>
+            <p style="margin:0;color:var(--navy-muted);font-size:0.92rem;">Věty z dnešní lekce k rychlému zopakování doma + 5 finálních vět ze Sunday Jackpotu.</p>
+          </div>
+          <button class="btn btn-outline no-print" onclick="window.print()">
+            🖨️ Tisk
+          </button>
+        </div>
+
+        <div id="recapContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CHALLENGE MODAL ==================== -->
+  <div class="modal-backdrop" id="challengeModal">
+    <div class="modal-card">
+      <div class="modal-header" id="modalHeader">
+        <div class="modal-header-left">
+          <div id="modalPlayerPawn" class="pawn-mini">J</div>
+          <div>
+            <div style="font-size:0.85rem;opacity:0.92;" id="modalPlayerLabel">Na tahu: Jana · Políčko 1</div>
+            <h2 class="modal-title" id="modalTitle">Preposition &amp; Time Lock</h2>
+          </div>
+        </div>
+        <div class="modal-points-pill" id="modalPointsPill">+1 ★</div>
+      </div>
+
+      <div class="modal-toolbar">
+        <div class="modal-lifelines" id="modalLifelines"></div>
+        <button class="btn-speech" id="modalSpeechBtn" onclick="speakCurrentChallenge()">
+          🔊 Přehrát výslovnost (en-GB)
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SUNDAY EVENING / LAP CHOICE MODAL ==================== -->
+  <div class="modal-backdrop" id="lapChoiceModal">
+    <div class="modal-card choice-dialog-card">
+      <div class="modal-header cat-navy">
+        <h2 class="modal-title">🏁 Konec týdne – Sunday Evening!</h2>
+      </div>
+      <div class="modal-body">
+        <p id="lapChoiceText" style="font-size:1.1rem;margin-bottom:22px;"></p>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <button class="btn btn-gold" style="padding:14px 20px;font-size:1.05rem;" onclick="chooseJackpotFromLapModal()">
+            🏆 Spustit velké finále „Sunday Jackpot“
+          </button>
+          <button class="btn btn-primary" style="padding:14px 20px;font-size:1.05rem;" onclick="chooseContinueNextLap()">
+            🔄 Pokračovat do dalšího kola od Monday Morning
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JSON EDITOR MODAL ==================== -->
+  <div class="modal-backdrop" id="jsonEditorModal">
+    <div class="modal-card">
+      <div class="modal-header cat-navy">
+        <h2 class="modal-title">📝 Editor databáze otázek (JSON)</h2>
+        <button class="btn btn-outline" style="padding:6px 12px;" onclick="closeJsonEditor()">✕ Zavřít</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;color:var(--navy-muted);font-size:0.94rem;">
+          Zde můžete upravit existující karty nebo přidat vlastní otázky (kategorie <code>blue</code>, <code>green</code>, <code>yellow</code>, <code>purple</code>, <code>jackpot</code>). Změny se uloží do <code>localStorage</code>.
+        </p>
+        <textarea id="jsonEditorTextarea" class="json-textarea" spellcheck="false"></textarea>
+        <div id="jsonEditorStatus" style="margin-top:10px;font-weight:600;font-size:0.92rem;"></div>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+          <button class="btn btn-outline" onclick="resetDefaultBank()">↺ Obnovit výchozích 59 otázek</button>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-outline" onclick="closeJsonEditor()">Zrušit</button>
+            <button class="btn btn-primary" onclick="saveJsonBank()">💾 Uložit databázi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. DEFAULT QUESTION BANK (COMPLETE 59 CARDS)
+       ===================================================================== */
+    const DEFAULT_BANK = {
+      blue: [
+        {
+          id: "b1",
+          sentence: "My husband never works _____ Sunday afternoon.",
+          options: ["in", "on", "at"],
+          correctIndex: 1,
+          grammarHintCZ: "Konkrétní den v týdnu + část dne.",
+          explanationCZ: "Před dny v týdnu (i s částí dne jako Sunday afternoon) je vždy ON."
+        },
+        {
+          id: "b2",
+          sentence: "What time _____ your daughter get home _____ work?",
+          options: ["do / from", "does / from", "does / to"],
+          correctIndex: 1,
+          grammarHintCZ: "3. osoba (your daughter = she) + návrat Z práce.",
+          explanationCZ: "U 3. osoby používáme DOES a \"z práce\" je FROM work."
+        },
+        {
+          id: "b3",
+          sentence: "We always have dinner together _____ 7 o'clock.",
+          options: ["in", "on", "at"],
+          correctIndex: 2,
+          grammarHintCZ: "Přesný hodinový čas.",
+          explanationCZ: "Před přesným časem (7 o'clock) používáme AT."
+        },
+        {
+          id: "b4",
+          sentence: "My sister usually goes shopping _____ the morning.",
+          options: ["in", "on", "at"],
+          correctIndex: 0,
+          grammarHintCZ: "Obecná část dne (ráno, odpoledne, večer).",
+          explanationCZ: "Pro části dne používáme IN (in the morning/afternoon/evening)."
+        },
+        {
+          id: "b5",
+          sentence: "My brother's wife _____ in a small hospital in Brno.",
+          options: ["work", "works", "is work"],
+          correctIndex: 1,
+          grammarHintCZ: "Kdo pracuje? Manželka bratra (= ona / she).",
+          explanationCZ: "Ve 3. osobě jednotného čísla přidáváme ke slovesu -s (works)."
+        },
+        {
+          id: "b6",
+          sentence: "_____ keys are these on the kitchen table?",
+          options: ["Who", "Who's", "Whose"],
+          correctIndex: 2,
+          grammarHintCZ: "Ptáme se „Čí jsou to klíče?“.",
+          explanationCZ: "\"Whose\" znamená Čí. \"Who's\" je zkratka pro Who is."
+        },
+        {
+          id: "b7",
+          sentence: "I never watch TV _____ night; I prefer reading a book.",
+          options: ["in", "on", "at"],
+          correctIndex: 2,
+          grammarHintCZ: "Výjimka u části dne – v noci.",
+          explanationCZ: "S \"night\" používáme vždy předložku AT (at night)."
+        },
+        {
+          id: "b8",
+          sentence: "My parents _____ like waking up early at the weekend.",
+          options: ["doesn't", "don't", "aren't"],
+          correctIndex: 1,
+          grammarHintCZ: "\"My parents\" jsou dva (= oni / they).",
+          explanationCZ: "V množném čísle tvoříme zápor pomocí DON'T."
+        },
+        {
+          id: "b9",
+          sentence: "When I come home, I usually _____ a hot shower.",
+          options: ["do", "make", "have"],
+          correctIndex: 2,
+          grammarHintCZ: "Pevná vazba pro „dát si sprchu“.",
+          explanationCZ: "V angličtině říkáme HAVE a shower (nebo take a shower), nikdy ne \"do\"."
+        },
+        {
+          id: "b10",
+          sentence: "Our English class starts _____ Monday _____ 5:30.",
+          options: ["in / at", "on / at", "at / on"],
+          correctIndex: 1,
+          grammarHintCZ: "Den v týdnu + přesný čas.",
+          explanationCZ: "Před dnem je ON (on Monday), před přesným časem je AT (at 5:30)."
+        },
+        {
+          id: "b11",
+          sentence: "She _____ very busy on Fridays, so she never cooks.",
+          options: ["is always", "always is", "are always"],
+          correctIndex: 0,
+          grammarHintCZ: "Kam patří příslovce \"always\" u slovesa být (be)?",
+          explanationCZ: "Frekvenční příslovce stojí vždy PO slovese to be (She is always...)."
+        },
+        {
+          id: "b12",
+          sentence: "My son usually _____ home from school at three o'clock.",
+          options: ["gets to", "gets", "go"],
+          correctIndex: 1,
+          grammarHintCZ: "Dostat se domů – dává se před \"home\" předložka \"to\"?",
+          explanationCZ: "Před slovem \"home\" ve významu domů se nikdy nedává předložka \"to\" (gets home)."
+        },
+        {
+          id: "b13",
+          sentence: "_____ your husband often drink coffee in the evening?",
+          options: ["Do", "Is", "Does"],
+          correctIndex: 2,
+          grammarHintCZ: "Otázka na pravidelný zvyk pro 3. osobu (he).",
+          explanationCZ: "Otázku v Present Simple u 3. osoby začínáme slovesem DOES."
+        },
+        {
+          id: "b14",
+          sentence: "We love walking in the park _____ the weekend.",
+          options: ["at", "in", "to"],
+          correctIndex: 0,
+          grammarHintCZ: "Britská předložka pro „o víkendu“.",
+          explanationCZ: "V britské angličtině říkáme AT the weekend."
+        },
+        {
+          id: "b15",
+          sentence: "My friend Petra doesn't _____ to work by car; she walks.",
+          options: ["goes", "going", "go"],
+          correctIndex: 2,
+          grammarHintCZ: "Co se stane s koncovkou -s po záporu \"doesn't\"?",
+          explanationCZ: "Po pomocném \"doesn't\" je hlavní sloveso v základním tvaru (go)."
+        },
+        {
+          id: "b16",
+          sentence: "My birthday is _____ November, and my sister's is _____ 12th May.",
+          options: ["on / in", "in / on", "at / on"],
+          correctIndex: 1,
+          grammarHintCZ: "Samotný měsíc vs. konkrétní datum.",
+          explanationCZ: "Před měsícem je IN (in November), před konkrétním datem je ON (on 12th May)."
+        }
+      ],
+      green: [
+        {
+          id: "g1",
+          person: "My sister's husband",
+          timeFreq: "always / at 6:30",
+          activity: "have a shower",
+          sampleAnswer: "My sister's husband always has a shower at 6:30.",
+          grammarHintCZ: "Pozor na 3. osobu od have → has!"
+        },
+        {
+          id: "g2",
+          person: "Our neighbours",
+          timeFreq: "never / in the evening",
+          activity: "watch TV",
+          sampleAnswer: "Our neighbours never watch TV in the evening.",
+          grammarHintCZ: "Množné číslo (they) – sloveso bez -s."
+        },
+        {
+          id: "g3",
+          person: "My daughter",
+          timeFreq: "usually / on Friday",
+          activity: "go shopping",
+          sampleAnswer: "My daughter usually goes shopping on Friday.",
+          grammarHintCZ: "3. osoba od go → goes!"
+        },
+        {
+          id: "g4",
+          person: "My husband and I",
+          timeFreq: "often / at the weekend",
+          activity: "drink wine",
+          sampleAnswer: "My husband and I often drink wine at the weekend.",
+          grammarHintCZ: "My husband and I = we (bez -s)."
+        },
+        {
+          id: "g5",
+          person: "My father",
+          timeFreq: "sometimes / in the afternoon",
+          activity: "read a newspaper",
+          sampleAnswer: "My father sometimes reads a newspaper in the afternoon.",
+          grammarHintCZ: "Nezapomeň na -s (reads)."
+        },
+        {
+          id: "g6",
+          person: "My best friend",
+          timeFreq: "always / on Monday morning",
+          activity: "be tired",
+          sampleAnswer: "My best friend is always tired on Monday morning.",
+          grammarHintCZ: "Sloveso být (is) stojí PŘED slovem always!"
+        },
+        {
+          id: "g7",
+          person: "Our children",
+          timeFreq: "usually / at 7:00",
+          activity: "get up",
+          sampleAnswer: "Our children usually get up at 7:00.",
+          grammarHintCZ: "Children = množné číslo (they → get up)."
+        },
+        {
+          id: "g8",
+          person: "My mother's sister",
+          timeFreq: "never / on Sunday",
+          activity: "work in an office",
+          sampleAnswer: "My mother's sister never works in an office on Sunday.",
+          grammarHintCZ: "I se slovem \"never\" má sloveso ve 3. osobě -s (works)!"
+        },
+        {
+          id: "g9",
+          person: "My son",
+          timeFreq: "often / at night",
+          activity: "play computer games",
+          sampleAnswer: "My son often plays computer games at night.",
+          grammarHintCZ: "3. osoba → plays."
+        },
+        {
+          id: "g10",
+          person: "My brother's wife",
+          timeFreq: "usually / at 8:15",
+          activity: "go to work by bus",
+          sampleAnswer: "My brother's wife usually goes to work by bus at 8:15.",
+          grammarHintCZ: "Go → goes; bez členu \"the\" u \"go to work\"."
+        },
+        {
+          id: "g11",
+          person: "We",
+          timeFreq: "always / in the morning",
+          activity: "have breakfast together",
+          sampleAnswer: "We always have breakfast together in the morning.",
+          grammarHintCZ: "\"Have breakfast\" je bez členu \"a\"."
+        },
+        {
+          id: "g12",
+          person: "My colleague",
+          timeFreq: "never / at work",
+          activity: "eat lunch",
+          sampleAnswer: "My colleague never eats lunch at work.",
+          grammarHintCZ: "3. osoba → eats."
+        },
+        {
+          id: "g13",
+          person: "My parents",
+          timeFreq: "sometimes / in summer",
+          activity: "go to the mountains",
+          sampleAnswer: "My parents sometimes go to the mountains in summer.",
+          grammarHintCZ: "Množné číslo → go."
+        },
+        {
+          id: "g14",
+          person: "My grandmother",
+          timeFreq: "always / at 4 o'clock",
+          activity: "have a cup of tea",
+          sampleAnswer: "My grandmother always has a cup of tea at 4 o'clock.",
+          grammarHintCZ: "Have → has."
+        }
+      ],
+      yellow: [
+        {
+          id: "y1",
+          question: "Describe your husband's or partner's typical Monday morning.",
+          helperPrompts: "He gets up at... / He has... / He goes to work...",
+          grammarHintCZ: "Nezapomínej na koncovku -s ve 3. osobě (gets, drinks, leaves)!"
+        },
+        {
+          id: "y2",
+          question: "What do you NEVER do at the weekend, and what do you ALWAYS do?",
+          helperPrompts: "At the weekend, I never... / I always...",
+          grammarHintCZ: "Příslovce always/never patří před významové sloveso."
+        },
+        {
+          id: "y3",
+          question: "Compare your morning routine with your daughter's or son's routine.",
+          helperPrompts: "I get up at..., but my son/daughter gets up at...",
+          grammarHintCZ: "Střídej \"I get...\" a \"he/she gets...\"."
+        },
+        {
+          id: "y4",
+          question: "Where do your family members work or study, and how do they travel there?",
+          helperPrompts: "My husband works in... / He goes by car/bus/train...",
+          grammarHintCZ: "Dopravní prostředky mají předložku BY (by car, by train) nebo ON foot."
+        },
+        {
+          id: "y5",
+          question: "What does your ideal Sunday afternoon look like?",
+          helperPrompts: "On Sunday afternoon, I usually... / Sometimes I...",
+          grammarHintCZ: "Použij \"on Sunday afternoon\" a frekvenční příslovce."
+        },
+        {
+          id: "y6",
+          question: "Talk about your best friend. Where does she live, what does she do, and what do you do together?",
+          helperPrompts: "Her name is... / She lives in... / We often...",
+          grammarHintCZ: "3. osoba jednotného čísla: lives, works, likes."
+        },
+        {
+          id: "y7",
+          question: "What do you usually do in the evening when you get home from work?",
+          helperPrompts: "I get home at... / Then I have dinner / watch TV...",
+          grammarHintCZ: "Pozor: \"get home\" bez předložky \"to\"!"
+        },
+        {
+          id: "y8",
+          question: "Talk about food in your family. Who cooks dinner, and what do you usually have for breakfast?",
+          helperPrompts: "I usually cook... / For breakfast, we have...",
+          grammarHintCZ: "U jídel dne používáme sloveso HAVE (have breakfast/lunch/dinner)."
+        },
+        {
+          id: "y9",
+          question: "Describe your favourite season of the year and what you usually do then.",
+          helperPrompts: "My favourite season is... / In summer/spring, I often...",
+          grammarHintCZ: "Před ročními obdobími používáme IN (in spring, in autumn)."
+        },
+        {
+          id: "y10",
+          question: "What chores (domácí práce) do you hate doing, and who helps you at home?",
+          helperPrompts: "I hate ironing/cleaning... / My husband helps with...",
+          grammarHintCZ: "Po \"hate/like\" můžeš použít podstatné jméno nebo sloveso s -ing."
+        },
+        {
+          id: "y11",
+          question: "Describe a typical Friday evening in your house.",
+          helperPrompts: "On Friday evening, I am usually tired... / We often...",
+          grammarHintCZ: "Pozor na slovosled: \"I am usually tired\"."
+        },
+        {
+          id: "y12",
+          question: "Tell us about your parents or grandparents. Where do they live and what do they like doing?",
+          helperPrompts: "My mother lives in... / She always... / They like...",
+          grammarHintCZ: "Rozlišuj \"she lives\" vs. \"they live\"."
+        }
+      ],
+      purple: [
+        {
+          id: "p1",
+          type: "riddle",
+          prompt: "She is my mother's sister. She lives in a small flat in Prague and always drinks green tea in the afternoon. Who is she?",
+          sampleAnswer: "She is your aunt!",
+          keywordHint: "Začíná na písmeno A... (4 písmena)",
+          grammarHintCZ: "Sestra mé maminky = teta."
+        },
+        {
+          id: "p2",
+          type: "whose",
+          items: [
+            { emoji: "👓", item: "glasses", owner: "father" },
+            { emoji: "🔑", item: "car keys", owner: "husband" },
+            { emoji: "📖", item: "cookbook", owner: "sister" }
+          ],
+          sampleAnswer: "These are my father's glasses. These are my husband's car keys. This is my sister's cookbook.",
+          keywordHint: "Začátek první věty: \"These are my father's...\"",
+          grammarHintCZ: "Jednotné číslo = This is... / Množné číslo (glasses, keys) = These are..."
+        },
+        {
+          id: "p3",
+          type: "riddle",
+          prompt: "He is my sister's son. He is ten years old and plays football on Tuesdays and Thursdays. Who is he?",
+          sampleAnswer: "He is your nephew!",
+          keywordHint: "Začíná na N... (6 písmen)",
+          grammarHintCZ: "Syn mé sestry = synovec."
+        },
+        {
+          id: "p4",
+          type: "whose",
+          items: [
+            { emoji: "👜", item: "handbag", owner: "mother" },
+            { emoji: "⌚", item: "watch", owner: "son" },
+            { emoji: "☕", item: "coffee mug", owner: "boss" }
+          ],
+          sampleAnswer: "This is my mother's handbag. This is my son's watch. This is my boss's coffee mug.",
+          keywordHint: "Všechny 3 předměty jsou v jednotném čísle: \"This is my...\"",
+          grammarHintCZ: "Přivlastňovací 's přidáváme k majiteli."
+        },
+        {
+          id: "p5",
+          type: "riddle",
+          prompt: "He is my husband's father. He doesn't work now and he loves working in his garden every morning. Who is he?",
+          sampleAnswer: "He is your father-in-law!",
+          keywordHint: "Obsahuje slovo father + \"-in-...\"",
+          grammarHintCZ: "Otec mého manžela = tchán."
+        },
+        {
+          id: "p6",
+          type: "whose",
+          items: [
+            { emoji: "👟", item: "trainers", owner: "daughter" },
+            { emoji: "☂️", item: "umbrella", owner: "grandmother" },
+            { emoji: "💻", item: "laptop", owner: "brother" }
+          ],
+          sampleAnswer: "These are my daughter's trainers. This is my grandmother's umbrella. This is my brother's laptop.",
+          keywordHint: "První věta: \"These are my daughter's trainers.\"",
+          grammarHintCZ: "Tenisky (trainers) jsou množné číslo → These are!"
+        },
+        {
+          id: "p7",
+          type: "riddle",
+          prompt: "She is my brother's daughter. She goes to university in Olomouc and gets home late on Fridays. Who is she?",
+          sampleAnswer: "She is your niece!",
+          keywordHint: "Začíná na N... (5 písmen)",
+          grammarHintCZ: "Dcera mého bratra = neteř."
+        },
+        {
+          id: "p8",
+          type: "whose",
+          items: [
+            { emoji: "🧣", item: "scarf", owner: "aunt" },
+            { emoji: "🎸", item: "guitar", owner: "nephew" },
+            { emoji: "🧤", item: "winter gloves", owner: "friend" }
+          ],
+          sampleAnswer: "This is my aunt's scarf. This is my nephew's guitar. These are my friend's winter gloves.",
+          keywordHint: "Poslední věta: \"These are my friend's winter gloves.\"",
+          grammarHintCZ: "Rukavice (gloves) → These are!"
+        },
+        {
+          id: "p9",
+          type: "riddle",
+          prompt: "She is my aunt's daughter. We are the same age and we often go for coffee on Saturday afternoon. Who is she?",
+          sampleAnswer: "She is your cousin!",
+          keywordHint: "Začíná na C... (6 písmen)",
+          grammarHintCZ: "Dcera mé tety = sestřenice."
+        },
+        {
+          id: "p10",
+          type: "whose",
+          items: [
+            { emoji: "🚗", item: "red car", owner: "parents" },
+            { emoji: "📱", item: "mobile phone", owner: "husband" },
+            { emoji: "🎧", item: "headphones", owner: "son" }
+          ],
+          sampleAnswer: "This is my parents' red car. This is my husband's mobile phone. These are my son's headphones.",
+          keywordHint: "U rodičů píšeme jen apostrof: \"my parents' red car\".",
+          grammarHintCZ: "Pozor na množné číslo na -s: parents' (jen apostrof!)."
+        },
+        {
+          id: "p11",
+          type: "riddle",
+          prompt: "He is my daughter's husband. He works in an IT company and always gets up at 6:00. Who is he?",
+          sampleAnswer: "He is your son-in-law!",
+          keywordHint: "Obsahuje slovo son + \"-in-...\"",
+          grammarHintCZ: "Manžel mé dcery = zeť."
+        },
+        {
+          id: "p12",
+          type: "whose",
+          items: [
+            { emoji: "💍", item: "gold ring", owner: "wife" },
+            { emoji: "🕶️", item: "sunglasses", owner: "sister" },
+            { emoji: "🚲", item: "bicycle", owner: "grandfather" }
+          ],
+          sampleAnswer: "This is my wife's gold ring. These are my sister's sunglasses. This is my grandfather's bicycle.",
+          keywordHint: "Brýle jsou v množném čísle: \"These are my sister's sunglasses.\"",
+          grammarHintCZ: "Sluneční brýle (sunglasses) → These are!"
+        }
+      ],
+      jackpot: [
+        {
+          id: "j1",
+          wrongSentence: "My husband usually drink black coffee in the morning.",
+          correction: "My husband usually DRINKS black coffee in the morning.",
+          explanationCZ: "3. osoba jednotného čísla (he) potřebuje u slovesa koncovku -s (DRINKS)."
+        },
+        {
+          id: "j2",
+          wrongSentence: "What time do your sister go to bed at night?",
+          correction: "What time DOES your sister go to bed at night?",
+          explanationCZ: "V otázce pro 3. osobu (your sister = she) používáme pomocné sloveso DOES."
+        },
+        {
+          id: "j3",
+          wrongSentence: "Who's keys are these on the table?",
+          correction: "WHOSE keys are these on the table?",
+          explanationCZ: "Ptáme se „Čí klíče“ → WHOSE (nikoliv Who's = Who is)."
+        },
+        {
+          id: "j4",
+          wrongSentence: "I always am happy on Friday afternoon.",
+          correction: "I AM ALWAYS happy on Friday afternoon.",
+          explanationCZ: "Frekvenční příslovce (always) stojí vždy až PO slovese to be (am)."
+        },
+        {
+          id: "j5",
+          wrongSentence: "She doesn't likes getting up early in Sunday.",
+          correction: "She doesn't LIKE getting up early ON Sunday.",
+          explanationCZ: "Dvě chyby! Po \"doesn't\" je sloveso bez -s (LIKE) a před dnem v týdnu je ON Sunday."
+        }
+      ]
+    };
+
+    /* =====================================================================
+       2. BOARD LAYOUT (21 TILES ACROSS 7 DAYS)
+       ===================================================================== */
+    const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const DAY_PARTS = ["Morning", "Afternoon", "Evening"];
+
+    const BOARD_TILES = [
+      { index: 1,  day: "Monday",    part: "Morning",   category: "blue",   weekendBonus: false },
+      { index: 2,  day: "Monday",    part: "Afternoon", category: "green",  weekendBonus: false },
+      { index: 3,  day: "Monday",    part: "Evening",   category: "purple", weekendBonus: false },
+      { index: 4,  day: "Tuesday",   part: "Morning",   category: "yellow", weekendBonus: false },
+      { index: 5,  day: "Tuesday",   part: "Afternoon", category: "blue",   weekendBonus: false },
+      { index: 6,  day: "Tuesday",   part: "Evening",   category: "green",  weekendBonus: false },
+      { index: 7,  day: "Wednesday", part: "Morning",   category: "purple", weekendBonus: false },
+      { index: 8,  day: "Wednesday", part: "Afternoon", category: "blue",   weekendBonus: false },
+      { index: 9,  day: "Wednesday", part: "Evening",   category: "yellow", weekendBonus: false },
+      { index: 10, day: "Thursday",  part: "Morning",   category: "green",  weekendBonus: false },
+      { index: 11, day: "Thursday",  part: "Afternoon", category: "blue",   weekendBonus: false },
+      { index: 12, day: "Thursday",  part: "Evening",   category: "purple", weekendBonus: false },
+      { index: 13, day: "Friday",    part: "Morning",   category: "yellow", weekendBonus: false },
+      { index: 14, day: "Friday",    part: "Afternoon", category: "green",  weekendBonus: false },
+      { index: 15, day: "Friday",    part: "Evening",   category: "blue",   weekendBonus: false },
+      { index: 16, day: "Saturday",  part: "Morning",   category: "purple", weekendBonus: true  },
+      { index: 17, day: "Saturday",  part: "Afternoon", category: "yellow", weekendBonus: false },
+      { index: 18, day: "Saturday",  part: "Evening",   category: "blue",   weekendBonus: true  },
+      { index: 19, day: "Sunday",    part: "Morning",   category: "green",  weekendBonus: true  },
+      { index: 20, day: "Sunday",    part: "Afternoon", category: "purple", weekendBonus: false },
+      { index: 21, day: "Sunday",    part: "Evening",   category: "yellow", weekendBonus: true  }
+    ];
+
+    const CATEGORY_META = {
+      blue:   { title: "Preposition & Time Lock", short: "Rychlý zámek", points: 1, timer: 15, icon: "🔵" },
+      green:  { title: "Sentence Builder",        short: "Tvorba věty",  points: 2, timer: 30, icon: "🟢" },
+      yellow: { title: "Speak for 30 Seconds!",   short: "Konverzace",   points: 3, timer: 30, icon: "🟡" },
+      purple: { title: "Family Detective / Whose...?", short: "Hádanka / 's", points: 2, timer: 30, icon: "🟣" }
+    };
+
+    const PAWN_COLORS = [
+      { id: "ruby",     name: "Rubínová",   hex: "#B5385A" },
+      { id: "emerald",  name: "Smaragdová", hex: "#2E5A4C" },
+      { id: "sapphire", name: "Safírová",   hex: "#2B5B84" },
+      { id: "amethyst", name: "Ametystová", hex: "#6F4E87" },
+      { id: "gold",     name: "Zlatá",      hex: "#B88A2E" },
+      { id: "coral",    name: "Korálová",   hex: "#C86D51" }
+    ];
+
+    const PAWN_SYMBOLS = [
+      { value: "initial", label: "Iniciála jména" },
+      { value: "✿", label: "✿ Květina" },
+      { value: "✦", label: "✦ Hvězda" },
+      { value: "☕", label: "☕ Káva" },
+      { value: "❀", label: "❀ Kvítek" },
+      { value: "☀", label: "☀ Slunce" },
+      { value: "♪", label: "♪ Nota" }
+    ];
+
+    const DEFAULT_NAMES = ["Jana", "Eva", "Marie", "Petra", "Hana", "Lenka"];
+    const STORAGE_KEY = "busy_week_challenge_v1";
+
+    /* =====================================================================
+       3. WEB AUDIO API – GENTLE & ELEGANT SOUND ENGINE
+       ===================================================================== */
+    const SoundEngine = {
+      ctx: null,
+      enabled: true,
+
+      ensureContext() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+
+      playWoodTap(pitch = 420) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(pitch * 0.45, now + 0.065);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      },
+
+      playTick(urgent = false) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(urgent ? 880 : 660, now);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.065);
+      },
+
+      playStarChord() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+          gain.gain.linearRampToValueAtTime(0.11, now + idx * 0.065 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.065);
+          osc.stop(now + idx * 0.065 + 0.58);
+        });
+      },
+
+      playGentleWrong() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [330, 293.66];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.09, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.3);
+        });
+      },
+
+      playFanfare() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const melody = [
+          { f: 523.25, t: 0.00, d: 0.18 },
+          { f: 659.25, t: 0.16, d: 0.18 },
+          { f: 783.99, t: 0.32, d: 0.22 },
+          { f: 1046.5, t: 0.52, d: 0.75 }
+        ];
+        melody.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.linearRampToValueAtTime(0.13, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.04);
+        });
+
+        // Gentle synthesized applause
+        const bufferSize = ctx.sampleRate * 1.8;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.sin((i / bufferSize) * Math.PI);
+          const flutter = 0.65 + 0.35 * Math.sin(i / 480);
+          data[i] = (Math.random() * 2 - 1) * env * flutter * 0.16;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1150;
+        filter.Q.value = 0.85;
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.001, now + 0.45);
+        nGain.gain.linearRampToValueAtTime(0.22, now + 0.8);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 2.25);
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(ctx.destination);
+        noise.start(now + 0.45);
+      }
+    };
+
+    /* =====================================================================
+       4. GAME STATE & PERSISTENCE
+       ===================================================================== */
+    let gameState = null;
+
+    // Runtime-only timer handles (strictly cleared on every transition)
+    let activeModalTimerId = null;
+    let jackpotTimerId = null;
+    let lessonTimerId = null;
+    let isRollingDice = false;
+    let currentModalCtx = null;
+
+    function createDefaultLobbyPlayers(count = 5) {
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        list.push({
+          id: "p_" + (i + 1),
+          name: DEFAULT_NAMES[i] || ("Hráčka " + (i + 1)),
+          color: PAWN_COLORS[i % PAWN_COLORS.length].hex,
+          symbol: "initial",
+          position: 0,
+          lap: 1,
+          score: 0,
+          lifelines: { fifty: false, swap: false, hint: false }
+        });
+      }
+      return list;
+    }
+
+    function createFreshState(keepBank = true) {
+      const existingBank = keepBank && gameState && gameState.bank
+        ? deepClone(gameState.bank)
+        : deepClone(DEFAULT_BANK);
+
+      return {
+        screen: "lobby",
+        mode: "2rounds",
+        playerCount: 5,
+        players: createDefaultLobbyPlayers(5),
+        currentPlayerIndex: 0,
+        usedQuestions: { blue: [], green: [], yellow: [], purple: [] },
+        mistakes: [],
+        jackpotScores: {},
+        jackpotRevealed: [],
+        jackpotSecondsLeft: 180,
+        lessonSecondsLeft: 2400,
+        lessonTimerRunning: false,
+        soundEnabled: true,
+        bank: existingBank
+      };
+    }
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function roundHalf(num) {
+      return Math.round(num * 2) / 2;
+    }
+
+    function formatScore(num) {
+      const clean = roundHalf(num);
+      return Number.isInteger(clean) ? String(clean) : clean.toFixed(1).replace(".", ",");
+    }
+
+    function getPawnBadgeText(player) {
+      if (player.symbol && player.symbol !== "initial") {
+        return player.symbol;
+      }
+      const trimmed = (player.name || "?").trim();
+      return trimmed ? trimmed.charAt(0).toUpperCase() : "?";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      } catch (err) {
+        console.warn("localStorage save failed:", err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createFreshState(false);
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.players) || !parsed.bank) {
+          return createFreshState(false);
+        }
+        return parsed;
+      } catch (err) {
+        return createFreshState(false);
+      }
+    }
+
+    /* =====================================================================
+       5. STRICT TIMER CLEANUP UTILITIES
+       ===================================================================== */
+    function clearModalTimer() {
+      if (activeModalTimerId !== null) {
+        clearInterval(activeModalTimerId);
+        activeModalTimerId = null;
+      }
+    }
+
+    function clearJackpotTimer() {
+      if (jackpotTimerId !== null) {
+        clearInterval(jackpotTimerId);
+        jackpotTimerId = null;
+      }
+    }
+
+    function clearLessonTimer() {
+      if (lessonTimerId !== null) {
+        clearInterval(lessonTimerId);
+        lessonTimerId = null;
+      }
+    }
+
+    /* =====================================================================
+       6. LESSON 40-MINUTE TIMER & SOUND TOGGLE
+       ===================================================================== */
+    function renderLessonTimer() {
+      const mins = Math.floor(gameState.lessonSecondsLeft / 60);
+      const secs = gameState.lessonSecondsLeft % 60;
+      const text = String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+      document.getElementById("lessonTimerDisplay").textContent = text;
+      const pill = document.getElementById("lessonTimerPill");
+      if (gameState.lessonSecondsLeft <= 300) {
+        pill.classList.add("warning");
+      } else {
+        pill.classList.remove("warning");
+      }
+      document.getElementById("lessonTimerToggleBtn").textContent = gameState.lessonTimerRunning ? "⏸️" : "▶️";
+    }
+
+    function toggleLessonTimer() {
+      if (gameState.lessonTimerRunning) {
+        gameState.lessonTimerRunning = false;
+        clearLessonTimer();
+      } else {
+        gameState.lessonTimerRunning = true;
+        startLessonTimerInterval();
+      }
+      renderLessonTimer();
+      saveState();
+    }
+
+    function startLessonTimerInterval() {
+      clearLessonTimer();
+      lessonTimerId = setInterval(() => {
+        if (gameState.lessonSecondsLeft > 0) {
+          gameState.lessonSecondsLeft -= 1;
+          renderLessonTimer();
+          if (gameState.lessonSecondsLeft % 15 === 0) saveState();
+        } else {
+          gameState.lessonTimerRunning = false;
+          clearLessonTimer();
+          renderLessonTimer();
+          saveState();
+        }
+      }, 1000);
+    }
+
+    function resetLessonTimer() {
+      gameState.lessonSecondsLeft = 2400;
+      gameState.lessonTimerRunning = false;
+      clearLessonTimer();
+      renderLessonTimer();
+      saveState();
+    }
+
+    function toggleSound() {
+      gameState.soundEnabled = !gameState.soundEnabled;
+      SoundEngine.enabled = gameState.soundEnabled;
+      updateSoundButton();
+      saveState();
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById("soundToggleBtn");
+      btn.textContent = gameState.soundEnabled ? "🔊 Zvuk" : "🔇 Ztlumeno";
+    }
+
+    /* =====================================================================
+       7. SCREEN ROUTING & LOBBY LOGIC
+       ===================================================================== */
+    function switchScreen(screenName) {
+      clearModalTimer();
+      if (screenName !== "jackpot") clearJackpotTimer();
+      if (screenName !== "winner") stopConfetti();
+
+      gameState.screen = screenName;
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      const target = document.getElementById("screen-" + screenName);
+      if (target) target.classList.add("active");
+
+      const topJackpotBtn = document.getElementById("topJackpotBtn");
+      topJackpotBtn.style.display = screenName === "board" ? "inline-flex" : "none";
+
+      if (screenName === "lobby") renderLobby();
+      if (screenName === "board") renderBoardScreen();
+      if (screenName === "jackpot") renderJackpotScreen();
+      if (screenName === "winner") renderWinnerScreen();
+
+      saveState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderLobby() {
+      const pillsWrap = document.getElementById("playerCountPills");
+      pillsWrap.innerHTML = "";
+      for (let n = 2; n <= 6; n++) {
+        const btn = document.createElement("button");
+        btn.className = "count-pill" + (gameState.playerCount === n ? " selected" : "");
+        btn.textContent = n;
+        btn.onclick = () => setPlayerCount(n);
+        pillsWrap.appendChild(btn);
+      }
+
+      document.getElementById("modeBtn2Rounds").classList.toggle("selected", gameState.mode === "2rounds");
+      document.getElementById("modeBtnFree").classList.toggle("selected", gameState.mode === "free");
+
+      const list = document.getElementById("playersSetupList");
+      list.innerHTML = "";
+
+      gameState.players.forEach((player, idx) => {
+        const row = document.createElement("div");
+        row.className = "player-setup-row";
+
+        const preview = document.createElement("div");
+        preview.className = "pawn-preview";
+        preview.style.backgroundColor = player.color;
+        preview.textContent = getPawnBadgeText(player);
+
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.className = "player-name-input";
+        nameInput.value = player.name;
+        nameInput.placeholder = "Jméno hráčky " + (idx + 1);
+        nameInput.oninput = (e) => {
+          player.name = e.target.value;
+          preview.textContent = getPawnBadgeText(player);
+          saveState();
+        };
+
+        const swatches = document.createElement("div");
+        swatches.className = "color-swatches";
+        PAWN_COLORS.forEach((c) => {
+          const sw = document.createElement("button");
+          sw.type = "button";
+          sw.className = "color-swatch" + (player.color === c.hex ? " selected" : "");
+          sw.style.backgroundColor = c.hex;
+          sw.title = c.name;
+          sw.onclick = () => {
+            player.color = c.hex;
+            renderLobby();
+            saveState();
+          };
+          swatches.appendChild(sw);
+        });
+
+        const symSelect = document.createElement("select");
+        symSelect.className = "symbol-select";
+        PAWN_SYMBOLS.forEach((s) => {
+          const opt = document.createElement("option");
+          opt.value = s.value;
+          opt.textContent = s.label;
+          if (player.symbol === s.value) opt.selected = true;
+          symSelect.appendChild(opt);
+        });
+        symSelect.onchange = (e) => {
+          player.symbol = e.target.value;
+          preview.textContent = getPawnBadgeText(player);
+          saveState();
+        };
+
+        row.appendChild(preview);
+        row.appendChild(nameInput);
+        row.appendChild(swatches);
+        row.appendChild(symSelect);
+        list.appendChild(row);
+      });
+    }
+
+    function setPlayerCount(count) {
+      gameState.playerCount = count;
+      const current = gameState.players.slice(0, count);
+      while (current.length < count) {
+        const idx = current.length;
+        current.push({
+          id: "p_" + (idx + 1),
+          name: DEFAULT_NAMES[idx] || ("Hráčka " + (idx + 1)),
+          color: PAWN_COLORS[idx % PAWN_COLORS.length].hex,
+          symbol: "initial",
+          position: 0,
+          lap: 1,
+          score: 0,
+          lifelines: { fifty: false, swap: false, hint: false }
+        });
+      }
+      gameState.players = current;
+      renderLobby();
+      saveState();
+    }
+
+    function setGameMode(mode) {
+      gameState.mode = mode;
+      renderLobby();
+      saveState();
+    }
+
+    function startGameFromLobby() {
+      gameState.players.forEach((p, idx) => {
+        p.name = (p.name || "").trim() || ("Hráčka " + (idx + 1));
+        p.position = 0;
+        p.lap = 1;
+        p.score = 0;
+        p.lifelines = { fifty: false, swap: false, hint: false };
+      });
+      gameState.currentPlayerIndex = 0;
+      gameState.usedQuestions = { blue: [], green: [], yellow: [], purple: [] };
+      gameState.mistakes = [];
+      gameState.jackpotScores = {};
+      gameState.jackpotRevealed = [];
+      gameState.jackpotSecondsLeft = 180;
+      gameState.lessonSecondsLeft = 2400;
+      gameState.lessonTimerRunning = true;
+      startLessonTimerInterval();
+      renderLessonTimer();
+      SoundEngine.playStarChord();
+      switchScreen("board");
+    }
+
+    function confirmReturnToLobby() {
+      if (gameState.screen !== "lobby") {
+        const ok = confirm("Opravdu chcete ukončit rozehranou hru a vrátit se do úvodního Lobby?");
+        if (!ok) return;
+      }
+      clearModalTimer();
+      clearJackpotTimer();
+      clearLessonTimer();
+      closeChallengeModal(false);
+      document.getElementById("lapChoiceModal").classList.remove("open");
+      const fresh = createFreshState(true);
+      fresh.soundEnabled = gameState.soundEnabled;
+      gameState = fresh;
+      renderLessonTimer();
+      switchScreen("lobby");
+    }
+
+    /* =====================================================================
+       8. GAME BOARD RENDERING & DICE MOVEMENT
+       ===================================================================== */
+    function renderBoardScreen() {
+      renderPlayersBar();
+      renderTurnBanner();
+      renderCalendarGrid();
+    }
+
+    function renderPlayersBar() {
+      const bar = document.getElementById("playersBar");
+      bar.innerHTML = "";
+
+      gameState.players.forEach((p, idx) => {
+        const isActive = idx === gameState.currentPlayerIndex;
+        const card = document.createElement("div");
+        card.className = "player-card" + (isActive ? " active-turn" : "");
+        card.onclick = (e) => {
+          if (e.target.closest("button")) return;
+          if (isRollingDice) return;
+          gameState.currentPlayerIndex = idx;
+          renderBoardScreen();
+          saveState();
+        };
+
+        const posText = p.position === 0
+          ? "START"
+          : ("Políčko " + p.position + " · " + BOARD_TILES[p.position - 1].day.slice(0, 3) + (p.lap > 1 ? " (" + p.lap + ". kolo)" : ""));
+
+        card.innerHTML = `
+          ${isActive ? '<div class="turn-badge">👉 NA TAHU</div>' : '<div style="height:24px;"></div>'}
+          <div class="player-card-top">
+            <div class="player-identity">
+              <div class="pawn-mini" style="background:${p.color}">${escapeHtml(getPawnBadgeText(p))}</div>
+              <div style="min-width:0;">
+                <div class="player-name">${escapeHtml(p.name)}</div>
+                <div class="player-pos-label">${escapeHtml(posText)}</div>
+              </div>
+            </div>
+            <div class="score-box">
+              <button class="score-adj" title="Odečíst 0,5 bodu" onclick="adjustScore(${idx}, -0.5)">−0,5</button>
+              <span class="score-value">${formatScore(p.score)} ★</span>
+              <button class="score-adj" title="Přičíst 0,5 bodu" onclick="adjustScore(${idx}, 0.5)">+0,5</button>
+            </div>
+          </div>
+          <div class="lifelines-row">
+            <span class="lifeline-chip ${p.lifelines.fifty ? "used" : ""}">🎯 50/50</span>
+            <span class="lifeline-chip ${p.lifelines.swap ? "used" : ""}">🔄 Výměna</span>
+            <span class="lifeline-chip ${p.lifelines.hint ? "used" : ""}">💡 Nápověda</span>
+          </div>
+        `;
+        bar.appendChild(card);
+      });
+    }
+
+    function adjustScore(playerIdx, delta) {
+      const p = gameState.players[playerIdx];
+      if (!p) return;
+      p.score = Math.max(0, roundHalf(p.score + delta));
+      if (delta > 0) SoundEngine.playStarChord();
+      renderPlayersBar();
+      saveState();
+    }
+
+    function renderTurnBanner() {
+      const p = gameState.players[gameState.currentPlayerIndex];
+      const pawnEl = document.getElementById("activePawnDisplay");
+      pawnEl.style.backgroundColor = p.color;
+      pawnEl.textContent = getPawnBadgeText(p);
+
+      document.getElementById("turnHeadline").textContent = "Na tahu je " + p.name;
+      const modeLabel = gameState.mode === "2rounds"
+        ? "Režim: 2 kola týdnem (aktuálně " + p.lap + ". kolo)"
+        : "Režim: Volná hra";
+      document.getElementById("turnSubtext").textContent = modeLabel + " · Kliknutím na kartu hráčky lze tah kdykoli ručně přepnout.";
+      document.getElementById("rollDiceBtn").disabled = isRollingDice;
+    }
+
+    function renderCalendarGrid() {
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
+
+      DAYS.forEach((dayName, dayIdx) => {
+        const col = document.createElement("div");
+        const isWeekend = dayIdx >= 5;
+        col.className = "day-column" + (isWeekend ? " weekend-col" : "");
+
+        const header = document.createElement("div");
+        header.className = "day-header";
+        header.textContent = dayName;
+        col.appendChild(header);
+
+        const dayTiles = BOARD_TILES.filter((t) => t.day === dayName);
+        dayTiles.forEach((tile) => {
+          const meta = CATEGORY_META[tile.category];
+          const tileEl = document.createElement("div");
+          tileEl.className = "board-tile tile-" + tile.category;
+          tileEl.id = "tile-" + tile.index;
+
+          tileEl.innerHTML = `
+            <div>
+              <div class="tile-top">
+                <span class="tile-num">${tile.index}</span>
+                <span class="tile-part">${tile.part}</span>
+              </div>
+              <div class="tile-cat-name">${meta.icon} ${meta.short}</div>
+              ${tile.weekendBonus ? '<div class="weekend-badge">✨ WEEKEND BONUS +1 ★</div>' : ""}
+            </div>
+            <div class="pawns-holder" id="pawns-${tile.index}"></div>
+          `;
+          col.appendChild(tileEl);
+        });
+
+        grid.appendChild(col);
+      });
+
+      renderAllPawnsOnBoard();
+    }
+
+    function renderAllPawnsOnBoard() {
+      for (let i = 0; i <= 21; i++) {
+        const holder = document.getElementById("pawns-" + i);
+        if (holder) holder.innerHTML = "";
+      }
+
+      gameState.players.forEach((p, idx) => {
+        const holder = document.getElementById("pawns-" + p.position);
+        if (!holder) return;
+        const pawn = document.createElement("div");
+        pawn.className = "board-pawn" + (idx === gameState.currentPlayerIndex ? " is-active" : "");
+        pawn.style.backgroundColor = p.color;
+        pawn.textContent = getPawnBadgeText(p);
+        pawn.title = p.name + " (" + formatScore(p.score) + " ★)";
+        holder.appendChild(pawn);
+      });
+    }
+
+    function rollDice() {
+      if (isRollingDice) return;
+      isRollingDice = true;
+      const rollBtn = document.getElementById("rollDiceBtn");
+      const diceFace = document.getElementById("diceFace");
+      rollBtn.disabled = true;
+      diceFace.classList.add("rolling");
+
+      const finalRoll = Math.floor(Math.random() * 3) + 1;
+      let ticks = 0;
+      const maxTicks = 10;
+
+      const animId = setInterval(() => {
+        ticks++;
+        diceFace.textContent = String((ticks % 3) + 1);
+        SoundEngine.playWoodTap(340 + ticks * 18);
+
+        if (ticks >= maxTicks) {
+          clearInterval(animId);
+          diceFace.classList.remove("rolling");
+          diceFace.textContent = String(finalRoll);
+          moveActivePlayerSteps(finalRoll);
+        }
+      }, 75);
+    }
+
+    function moveActivePlayerSteps(steps) {
+      const player = gameState.players[gameState.currentPlayerIndex];
+      let remaining = steps;
+      let reachedSundayEvening = false;
+
+      const stepInterval = setInterval(() => {
+        if (remaining <= 0) {
+          clearInterval(stepInterval);
+          finishPawnMove(player, reachedSundayEvening);
+          return;
+        }
+
+        if (player.position < 21) {
+          player.position += 1;
+        } else {
+          // Already on 21 -> start next lap from 1
+          player.position = 1;
+          player.lap += 1;
+        }
+
+        SoundEngine.playWoodTap(520);
+        renderAllPawnsOnBoard();
+        renderPlayersBar();
+        remaining -= 1;
+
+        if (player.position === 21) {
+          reachedSundayEvening = true;
+          remaining = 0;
+        }
+      }, 310);
+    }
+
+    function finishPawnMove(player, reachedSundayEvening) {
+      const landedTile = BOARD_TILES[player.position - 1];
+      const tileEl = document.getElementById("tile-" + player.position);
+      if (tileEl) {
+        tileEl.classList.add("highlight-landing");
+        tileEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      saveState();
+
+      setTimeout(() => {
+        if (tileEl) tileEl.classList.remove("highlight-landing");
+        isRollingDice = false;
+        document.getElementById("rollDiceBtn").disabled = false;
+        openChallengeModal(landedTile, reachedSundayEvening);
+      }, 600);
+    }
+
+    /* =====================================================================
+       9. QUESTION DRAWER (NO REPEATS UNTIL DECK EXHAUSTED)
+       ===================================================================== */
+    function drawUnusedQuestion(category) {
+      const deck = gameState.bank[category] || [];
+      if (deck.length === 0) return null;
+
+      let used = gameState.usedQuestions[category] || [];
+      let available = deck.filter((q) => !used.includes(q.id));
+
+      if (available.length === 0) {
+        used = [];
+        gameState.usedQuestions[category] = [];
+        available = deck.slice();
+      }
+
+      const pick = available[Math.floor(Math.random() * available.length)];
+      gameState.usedQuestions[category].push(pick.id);
+      saveState();
+      return pick;
+    }
+
+    /* =====================================================================
+       10. CHALLENGE MODALS (BLUE, GREEN, YELLOW, PURPLE) + LIFELINES
+       ===================================================================== */
+    function openChallengeModal(tile, reachedSundayEvening = false) {
+      clearModalTimer();
+      const player = gameState.players[gameState.currentPlayerIndex];
+      const question = drawUnusedQuestion(tile.category);
+      if (!question) {
+        alert("V této kategorii nejsou v databázi žádné otázky.");
+        return;
+      }
+
+      currentModalCtx = {
+        tile,
+        playerIndex: gameState.currentPlayerIndex,
+        question,
+        reachedSundayEvening,
+        answered: false,
+        paused: false,
+        secondsLeft: CATEGORY_META[tile.category].timer,
+        totalSeconds: CATEGORY_META[tile.category].timer,
+        blueEliminatedIndex: -1,
+        hintVisible: false,
+        keywordHintVisible: false,
+        solutionVisible: false,
+        yellowStarted: false,
+        yellowFinished: false,
+        yellowSpeakerPoints: 0,
+        yellowSpeakerChoice: null,
+        yellowFollowups: {}
+      };
+
+      renderChallengeModal();
+      document.getElementById("challengeModal").classList.add("open");
+
+      if (tile.category === "blue" || tile.category === "green" || tile.category === "purple") {
+        startBarCountdown();
+      }
+    }
+
+    function renderChallengeModal() {
+      const ctx = currentModalCtx;
+      if (!ctx) return;
+
+      const player = gameState.players[ctx.playerIndex];
+      const tile = ctx.tile;
+      const meta = CATEGORY_META[tile.category];
+
+      const header = document.getElementById("modalHeader");
+      header.className = "modal-header cat-" + tile.category;
+
+      const pawnEl = document.getElementById("modalPlayerPawn");
+      pawnEl.style.backgroundColor = player.color;
+      pawnEl.textContent = getPawnBadgeText(player);
+
+      document.getElementById("modalPlayerLabel").textContent =
+        "Na tahu: " + player.name + " · Políčko " + tile.index + " (" + tile.day + " " + tile.part + ")";
+      document.getElementById("modalTitle").textContent = meta.icon + " " + meta.title;
+
+      const bonusText = tile.weekendBonus ? " + 1 ★ Weekend Bonus!" : "";
+      document.getElementById("modalPointsPill").textContent = "+" + meta.points + " ★" + bonusText;
+
+      renderModalLifelines();
+      renderModalBody();
+    }
+
+    function renderModalLifelines() {
+      const ctx = currentModalCtx;
+      const player = gameState.players[ctx.playerIndex];
+      const wrap = document.getElementById("modalLifelines");
+      wrap.innerHTML = "";
+
+      const defs = [
+        { key: "fifty", label: "🎯 50/50", title: "Škrtne 1 špatnou odpověď / odhalí klíčové slovo" },
+        { key: "swap",  label: "🔄 Výměna otázky", title: "Vylosuje novou otázku stejné barvy" },
+        { key: "hint",  label: "💡 Nápověda gramatiky", title: "Zobrazí českou gramatickou nápovědu" }
+      ];
+
+      defs.forEach((d) => {
+        const btn = document.createElement("button");
+        const isUsed = player.lifelines[d.key];
+        btn.className = "btn-lifeline" + (isUsed ? " used" : "");
+        btn.textContent = d.label;
+        btn.title = d.title;
+        btn.disabled = isUsed || (ctx.answered && d.key !== "hint");
+        btn.onclick = () => useLifeline(d.key);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function useLifeline(key) {
+      const ctx = currentModalCtx;
+      if (!ctx) return;
+      const player = gameState.players[ctx.playerIndex];
+      if (player.lifelines[key]) return;
+
+      player.lifelines[key] = true;
+      SoundEngine.playWoodTap(620);
+
+      if (key === "fifty") {
+        if (ctx.tile.category === "blue") {
+          const wrongIndices = [0, 1, 2].filter((i) => i !== ctx.question.correctIndex);
+          ctx.blueEliminatedIndex = wrongIndices[Math.floor(Math.random() * wrongIndices.length)];
+        } else {
+          ctx.keywordHintVisible = true;
+        }
+        renderModalLifelines();
+        renderPlayersBar();
+        renderModalBody();
+        saveState();
+        return;
+      }
+
+      if (key === "hint") {
+        ctx.hintVisible = true;
+        renderModalLifelines();
+        renderPlayersBar();
+        const hintEl = document.getElementById("modalGrammarHint");
+        if (hintEl) hintEl.classList.add("visible");
+        saveState();
+        return;
+      }
+
+      if (key === "swap") {
+        clearModalTimer();
+        const newQ = drawUnusedQuestion(ctx.tile.category);
+        if (newQ) {
+          ctx.question = newQ;
+          ctx.answered = false;
+          ctx.paused = false;
+          ctx.secondsLeft = CATEGORY_META[ctx.tile.category].timer;
+          ctx.totalSeconds = CATEGORY_META[ctx.tile.category].timer;
+          ctx.blueEliminatedIndex = -1;
+          ctx.hintVisible = false;
+          ctx.keywordHintVisible = false;
+          ctx.solutionVisible = false;
+          ctx.yellowStarted = false;
+          ctx.yellowFinished = false;
+          ctx.yellowSpeakerPoints = 0;
+          ctx.yellowSpeakerChoice = null;
+          ctx.yellowFollowups = {};
+        }
+        renderPlayersBar();
+        renderChallengeModal();
+        if (ctx.tile.category !== "yellow") {
+          startBarCountdown();
+        }
+        saveState();
+      }
+    }
+
+    function renderModalBody() {
+      const ctx = currentModalCtx;
+      const body = document.getElementById("modalBody");
+      const cat = ctx.tile.category;
+      const q = ctx.question;
+      const bonusNote = ctx.tile.weekendBonus ? " (+1 ★ Weekend Bonus)" : "";
+
+      if (cat === "blue") {
+        body.innerHTML = `
+          ${buildTimerBarHtml(ctx)}
+          <div class="hint-box ${ctx.hintVisible ? "visible" : ""}" id="modalGrammarHint">
+            <strong>💡 Gramatická nápověda:</strong> ${escapeHtml(q.grammarHintCZ)}
+          </div>
+          <div class="challenge-sentence">${escapeHtml(q.sentence)}</div>
+          <div class="options-grid" id="blueOptionsGrid">
+            ${q.options.map((opt, idx) => `
+              <button class="option-btn ${ctx.blueEliminatedIndex === idx ? "eliminated" : ""}"
+                      id="blueOpt-${idx}"
+                      onclick="answerBlueOption(${idx})">
+                ${escapeHtml(opt)}
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback-panel" id="blueFeedback"></div>
+          <div class="modal-footer-next" id="blueFooter" style="display:none;">
+            <button class="btn btn-primary" onclick="closeChallengeModal(true)">
+              ➡️ Zavřít a předat tah další hráčce
+            </button>
+          </div>
+        `;
+      } else if (cat === "green") {
+        const keywordHintText = getGreenKeywordHint(q);
+        const ptsFull = 2 + (ctx.tile.weekendBonus ? 1 : 0);
+        const ptsMid = 1 + (ctx.tile.weekendBonus ? 1 : 0);
+
+        body.innerHTML = `
+          ${buildTimerBarHtml(ctx)}
+          <div class="hint-box ${ctx.hintVisible ? "visible" : ""}" id="modalGrammarHint">
+            <strong>💡 Gramatická nápověda:</strong> ${escapeHtml(q.grammarHintCZ)}
+          </div>
+          <div class="keyword-hint-box ${ctx.keywordHintVisible ? "visible" : ""}">
+            <strong>🎯 Nápověda klíčového tvaru:</strong> ${escapeHtml(keywordHintText)}
+          </div>
+          <div class="bubbles-row">
+            <div class="builder-bubble bubble-person">
+              <span class="bubble-tag">👤 OSOBA</span>
+              <div class="bubble-text">${escapeHtml(q.person)}</div>
+            </div>
+            <div class="builder-bubble bubble-time">
+              <span class="bubble-tag">🕒 ČAS / FREKVENCE</span>
+              <div class="bubble-text">${escapeHtml(q.timeFreq)}</div>
+            </div>
+            <div class="builder-bubble bubble-activity">
+              <span class="bubble-tag">🏠 AKTIVITA / MÍSTO</span>
+              <div class="bubble-text">${escapeHtml(q.activity)}</div>
+            </div>
+          </div>
+
+          <div style="text-align:center;margin-bottom:14px;">
+            <button class="btn btn-outline" onclick="toggleSolutionBox()">
+              👁️ Zobrazit vzorové řešení
+            </button>
+          </div>
+
+          <div class="solution-box ${ctx.solutionVisible ? "visible" : ""}" id="solutionBox">
+            <div class="solution-main">${escapeHtml(q.sampleAnswer)}</div>
+            <div class="solution-note">💡 ${escapeHtml(q.grammarHintCZ)}</div>
+          </div>
+
+          <div class="eval-actions">
+            <button class="eval-btn eval-btn-full" onclick="evaluateTeacherChallenge(${ptsFull}, false)">
+              ⭐ Perfektní věta (+${ptsFull} ★)${bonusNote}
+            </button>
+            <button class="eval-btn eval-btn-mid" onclick="evaluateTeacherChallenge(${ptsMid}, true)">
+              ✨ Malá chyba (+${ptsMid} ★)
+            </button>
+            <button class="eval-btn eval-btn-zero" onclick="evaluateTeacherChallenge(0, true)">
+              ❌ Nepovedlo se (0 ★)
+            </button>
+          </div>
+        `;
+      } else if (cat === "yellow") {
+        const radius = 72;
+        const circumference = 2 * Math.PI * radius;
+        const progress = ctx.secondsLeft / ctx.totalSeconds;
+        const dashOffset = circumference * (1 - progress);
+        const strokeColor = getYellowStrokeColor(ctx.secondsLeft);
+
+        const pts3 = 3 + (ctx.tile.weekendBonus ? 1 : 0);
+        const pts2 = 2 + (ctx.tile.weekendBonus ? 1 : 0);
+        const pts1 = 1 + (ctx.tile.weekendBonus ? 1 : 0);
+
+        const otherPlayers = gameState.players
+          .map((p, idx) => ({ p, idx }))
+          .filter((item) => item.idx !== ctx.playerIndex);
+
+        body.innerHTML = `
+          <div class="hint-box ${ctx.hintVisible ? "visible" : ""}" id="modalGrammarHint">
+            <strong>💡 Gramatická nápověda:</strong> ${escapeHtml(q.grammarHintCZ)}
+          </div>
+          <div class="keyword-hint-box ${ctx.keywordHintVisible ? "visible" : ""}">
+            <strong>🎯 Pomocné začátky vět:</strong> ${escapeHtml(q.helperPrompts)}
+          </div>
+          <div class="challenge-sentence">${escapeHtml(q.question)}</div>
+
+          <div class="speak-stage">
+            <div class="svg-timer-wrap">
+              <svg viewBox="0 0 170 170">
+                <circle class="svg-timer-bg" cx="85" cy="85" r="${radius}"></circle>
+                <circle class="svg-timer-fg" id="yellowSvgCircle" cx="85" cy="85" r="${radius}"
+                        style="stroke-dasharray:${circumference};stroke-dashoffset:${dashOffset};stroke:${strokeColor};"></circle>
+              </svg>
+              <div class="svg-timer-text" id="yellowTimerText">${ctx.secondsLeft}</div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <button class="btn btn-primary" id="yellowStartBtn" onclick="toggleYellowTimer()">
+                ${ctx.yellowStarted && !ctx.paused ? "⏸️ Pauza" : "▶️ Spustit 30 s"}
+              </button>
+              <button class="btn btn-outline" onclick="finishYellowSpeakingEarly()">
+                ✅ Dokončit mluvení a hodnotit
+              </button>
+            </div>
+          </div>
+
+          <div class="speak-post-panel ${ctx.yellowFinished ? "visible" : ""}" id="yellowPostPanel">
+            <h3 style="margin-bottom:10px;font-size:1.15rem;">1. Hodnocení mluvčí (${escapeHtml(gameState.players[ctx.playerIndex].name)})${bonusNote}</h3>
+            <div class="eval-actions" style="justify-content:flex-start;margin-top:0;">
+              <button class="eval-btn eval-btn-full ${ctx.yellowSpeakerChoice === "full" ? "selected-choice" : ""}"
+                      onclick="selectYellowSpeakerScore('full', ${pts3})">
+                🌟 Mluvila celých 30 s (+${pts3} ★)
+              </button>
+              <button class="eval-btn eval-btn-mid ${ctx.yellowSpeakerChoice === "short" ? "selected-choice" : ""}"
+                      onclick="selectYellowSpeakerScore('short', ${pts2})">
+                ✨ Krátká odpověď (+${pts2} ★)
+              </button>
+              <button class="eval-btn eval-btn-zero ${ctx.yellowSpeakerChoice === "try" ? "selected-choice" : ""}"
+                      onclick="selectYellowSpeakerScore('try', ${pts1})">
+                👍 Zkusila to (+${pts1} ★)
+              </button>
+            </div>
+
+            <div class="followup-section">
+              <h3 style="margin-bottom:4px;font-size:1.12rem;">💬 Doplňující otázky od spoluhráček (+0,5 ★ za každou otázku!)</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--navy-muted);">
+                Klikněte na jméno dámy, která mluvčí položila doplňující otázku anglicky:
+              </p>
+              <div class="followup-buttons">
+                ${otherPlayers.map(({ p, idx }) => {
+                  const awarded = !!ctx.yellowFollowups[idx];
+                  return `
+                    <button class="btn-followup ${awarded ? "awarded" : ""}"
+                            id="followupBtn-${idx}"
+                            onclick="toggleFollowupBonus(${idx})">
+                      ${awarded ? "✅ +0,5 ★ připsáno (" + escapeHtml(p.name) + ")" : "+0,5 ★ " + escapeHtml(p.name)}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="modal-footer-next">
+              <button class="btn btn-primary" onclick="closeChallengeModal(true)">
+                ➡️ Zavřít a předat tah další hráčce
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (cat === "purple") {
+        const ptsFull = 2 + (ctx.tile.weekendBonus ? 1 : 0);
+        const ptsMid = 1 + (ctx.tile.weekendBonus ? 1 : 0);
+
+        let contentHtml = "";
+        if (q.type === "riddle") {
+          contentHtml = `
+            <div style="text-align:center;font-weight:700;color:var(--cat-purple);margin-bottom:8px;">
+              🕵️‍♀️ RODINNÁ HÁDANKA – Odpověz celou větou!
+            </div>
+            <div class="challenge-sentence">${escapeHtml(q.prompt)}</div>
+          `;
+        } else {
+          contentHtml = `
+            <div style="text-align:center;font-weight:700;color:var(--cat-purple);margin-bottom:12px;">
+              🔑 WHOSE...? – Řekni 3 celé věty s přivlastňovacím <em>'s</em>!
+            </div>
+            <div class="whose-grid">
+              ${q.items.map((it) => `
+                <div class="whose-card">
+                  <div class="whose-emoji">${it.emoji}</div>
+                  <div class="whose-item">${escapeHtml(it.item)}</div>
+                  <div class="whose-owner">${escapeHtml(it.owner)}</div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+
+        body.innerHTML = `
+          ${buildTimerBarHtml(ctx)}
+          <div class="hint-box ${ctx.hintVisible ? "visible" : ""}" id="modalGrammarHint">
+            <strong>💡 Gramatická nápověda:</strong> ${escapeHtml(q.grammarHintCZ)}
+          </div>
+          <div class="keyword-hint-box ${ctx.keywordHintVisible ? "visible" : ""}">
+            <strong>🎯 Klíčová nápověda:</strong> ${escapeHtml(q.keywordHint || "")}
+          </div>
+          ${contentHtml}
+
+          <div style="text-align:center;margin-bottom:14px;">
+            <button class="btn btn-outline" onclick="toggleSolutionBox()">
+              👁️ Zobrazit vzorové řešení
+            </button>
+          </div>
+
+          <div class="solution-box ${ctx.solutionVisible ? "visible" : ""}" id="solutionBox">
+            <div class="solution-main">${escapeHtml(q.sampleAnswer)}</div>
+            <div class="solution-note">💡 ${escapeHtml(q.grammarHintCZ)}</div>
+          </div>
+
+          <div class="eval-actions">
+            <button class="eval-btn eval-btn-full" onclick="evaluateTeacherChallenge(${ptsFull}, false)">
+              ⭐ Správně celou větou (+${ptsFull} ★)${bonusNote}
+            </button>
+            <button class="eval-btn eval-btn-mid" onclick="evaluateTeacherChallenge(${ptsMid}, true)">
+              ✨ S malou pomocí (+${ptsMid} ★)
+            </button>
+            <button class="eval-btn eval-btn-zero" onclick="evaluateTeacherChallenge(0, true)">
+              ❌ Chyba (0 ★)
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function buildTimerBarHtml(ctx) {
+      const pct = Math.max(0, (ctx.secondsLeft / ctx.totalSeconds) * 100);
+      const cls = ctx.secondsLeft <= 5 ? "danger" : (ctx.secondsLeft <= 10 ? "amber" : "");
+      return `
+        <div class="timer-strip">
+          <div class="timer-bar-track">
+            <div class="timer-bar-fill ${cls}" id="modalTimerFill" style="width:${pct}%"></div>
+          </div>
+          <div class="timer-digits" id="modalTimerDigits">${ctx.secondsLeft} s</div>
+          <button class="btn btn-outline" id="modalPauseBtn" style="padding:6px 12px;" onclick="toggleBarTimerPause()">
+            ${ctx.paused ? "▶️ Pokračovat" : "⏸️ Pauza"}
+          </button>
+        </div>
+      `;
+    }
+
+    function getGreenKeywordHint(q) {
+      const words = q.sampleAnswer.split(" ");
+      const starter = words.slice(0, Math.min(5, words.length)).join(" ");
+      return "Začátek správné věty: \"" + starter + "...\"";
+    }
+
+    /* BAR COUNTDOWN (BLUE, GREEN, PURPLE) */
+    function startBarCountdown() {
+      clearModalTimer();
+      activeModalTimerId = setInterval(() => {
+        const ctx = currentModalCtx;
+        if (!ctx || ctx.paused || ctx.answered) return;
+
+        if (ctx.secondsLeft > 0) {
+          ctx.secondsLeft -= 1;
+          updateBarTimerUi();
+          if (ctx.secondsLeft > 0 && ctx.secondsLeft <= 5) {
+            SoundEngine.playTick(ctx.secondsLeft <= 2);
+          }
+          if (ctx.secondsLeft === 0) {
+            SoundEngine.playGentleWrong();
+            clearModalTimer();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateBarTimerUi() {
+      const ctx = currentModalCtx;
+      if (!ctx) return;
+      const fill = document.getElementById("modalTimerFill");
+      const digits = document.getElementById("modalTimerDigits");
+      if (!fill || !digits) return;
+
+      const pct = Math.max(0, (ctx.secondsLeft / ctx.totalSeconds) * 100);
+      fill.style.width = pct + "%";
+      fill.classList.remove("amber", "danger");
+      if (ctx.secondsLeft <= 5) fill.classList.add("danger");
+      else if (ctx.secondsLeft <= 10) fill.classList.add("amber");
+      digits.textContent = ctx.secondsLeft + " s";
+    }
+
+    function toggleBarTimerPause() {
+      if (!currentModalCtx) return;
+      currentModalCtx.paused = !currentModalCtx.paused;
+      const btn = document.getElementById("modalPauseBtn");
+      if (btn) btn.textContent = currentModalCtx.paused ? "▶️ Pokračovat" : "⏸️ Pauza";
+    }
+
+    /* BLUE EVALUATION */
+    function answerBlueOption(selectedIdx) {
+      const ctx = currentModalCtx;
+      if (!ctx || ctx.answered) return;
+      ctx.answered = true;
+      clearModalTimer();
+
+      const q = ctx.question;
+      const player = gameState.players[ctx.playerIndex];
+      const isCorrect = selectedIdx === q.correctIndex;
+      const earned = isCorrect ? (1 + (ctx.tile.weekendBonus ? 1 : 0)) : 0;
+
+      for (let i = 0; i < q.options.length; i++) {
+        const btn = document.getElementById("blueOpt-" + i);
+        if (!btn) continue;
+        btn.disabled = true;
+        if (i === q.correctIndex) btn.classList.add("correct");
+        else if (i === selectedIdx && !isCorrect) btn.classList.add("wrong");
+      }
+
+      const fb = document.getElementById("blueFeedback");
+      const filledSentence = buildCompletedBlueSentence(q);
+
+      if (isCorrect) {
+        player.score = roundHalf(player.score + earned);
+        SoundEngine.playStarChord();
+        fb.className = "feedback-panel visible ok";
+        fb.innerHTML = `
+          <strong>✅ Výborně! Připsáno +${formatScore(earned)} ★</strong><br>
+          <div style="margin-top:6px;font-weight:700;">${escapeHtml(filledSentence)}</div>
+          <div style="margin-top:4px;font-size:0.94rem;">💡 ${escapeHtml(q.explanationCZ)}</div>
+        `;
+      } else {
+        SoundEngine.playGentleWrong();
+        fb.className = "feedback-panel visible err";
+        fb.innerHTML = `
+          <strong>❌ Tentokrát to nevyšlo (0 ★). Správně je: "${escapeHtml(q.options[q.correctIndex])}"</strong><br>
+          <div style="margin-top:6px;font-weight:700;">${escapeHtml(filledSentence)}</div>
+          <div style="margin-top:4px;font-size:0.94rem;">💡 ${escapeHtml(q.explanationCZ)}</div>
+        `;
+        logMistake({
+          category: "🔵 Preposition & Time Lock",
+          playerName: player.name,
+          prompt: q.sentence,
+          solution: filledSentence,
+          explanation: q.explanationCZ
+        });
+      }
+
+      renderModalLifelines();
+      renderPlayersBar();
+      const footer = document.getElementById("blueFooter");
+      if (footer) footer.style.display = "flex";
+      saveState();
+    }
+
+    function buildCompletedBlueSentence(q) {
+      const ans = q.options[q.correctIndex];
+      if (ans.includes(" / ")) {
+        const parts = ans.split(" / ");
+        let s = q.sentence;
+        parts.forEach((part) => {
+          s = s.replace("_____", part);
+        });
+        return s;
+      }
+      return q.sentence.replace("_____", ans);
+    }
+
+    /* GREEN & PURPLE EVALUATION */
+    function toggleSolutionBox() {
+      if (!currentModalCtx) return;
+      currentModalCtx.solutionVisible = !currentModalCtx.solutionVisible;
+      const box = document.getElementById("solutionBox");
+      if (box) box.classList.toggle("visible", currentModalCtx.solutionVisible);
+    }
+
+    function evaluateTeacherChallenge(points, logAsMistake) {
+      const ctx = currentModalCtx;
+      if (!ctx || ctx.answered) return;
+      ctx.answered = true;
+      clearModalTimer();
+
+      const player = gameState.players[ctx.playerIndex];
+      const q = ctx.question;
+
+      if (points > 0) {
+        player.score = roundHalf(player.score + points);
+        SoundEngine.playStarChord();
+      } else {
+        SoundEngine.playGentleWrong();
+      }
+
+      if (logAsMistake) {
+        if (ctx.tile.category === "green") {
+          logMistake({
+            category: "🟢 Sentence Builder",
+            playerName: player.name,
+            prompt: q.person + " + " + q.timeFreq + " + " + q.activity,
+            solution: q.sampleAnswer,
+            explanation: q.grammarHintCZ
+          });
+        } else if (ctx.tile.category === "purple") {
+          const promptText = q.type === "riddle"
+            ? q.prompt
+            : q.items.map((it) => it.emoji + " " + it.item + " (" + it.owner + ")").join(" | ");
+          logMistake({
+            category: "🟣 Family Detective / Whose...?",
+            playerName: player.name,
+            prompt: promptText,
+            solution: q.sampleAnswer,
+            explanation: q.grammarHintCZ
+          });
+        }
+      }
+
+      renderPlayersBar();
+      saveState();
+      closeChallengeModal(true);
+    }
+
+    /* YELLOW CIRCULAR TIMER & FOLLOW-UP QUESTIONS */
+    function getYellowStrokeColor(secs) {
+      if (secs > 15) return "#2E5A4C";
+      if (secs > 7) return "#D49A2A";
+      return "#C86D51";
+    }
+
+    function toggleYellowTimer() {
+      const ctx = currentModalCtx;
+      if (!ctx) return;
+
+      if (!ctx.yellowStarted) {
+        ctx.yellowStarted = true;
+        ctx.paused = false;
+        startYellowCountdown();
+      } else {
+        ctx.paused = !ctx.paused;
+      }
+
+      const btn = document.getElementById("yellowStartBtn");
+      if (btn) btn.textContent = ctx.paused ? "▶️ Pokračovat" : "⏸️ Pauza";
+    }
+
+    function startYellowCountdown() {
+      clearModalTimer();
+      const radius = 72;
+      const circumference = 2 * Math.PI * radius;
+
+      activeModalTimerId = setInterval(() => {
+        const ctx = currentModalCtx;
+        if (!ctx || ctx.paused || ctx.yellowFinished) return;
+
+        if (ctx.secondsLeft > 0) {
+          ctx.secondsLeft -= 1;
+          const textEl = document.getElementById("yellowTimerText");
+          const circleEl = document.getElementById("yellowSvgCircle");
+          if (textEl) textEl.textContent = String(ctx.secondsLeft);
+          if (circleEl) {
+            const dashOffset = circumference * (1 - ctx.secondsLeft / ctx.totalSeconds);
+            circleEl.style.strokeDashoffset = String(dashOffset);
+            circleEl.style.stroke = getYellowStrokeColor(ctx.secondsLeft);
+          }
+
+          if (ctx.secondsLeft > 0 && ctx.secondsLeft <= 5) {
+            SoundEngine.playTick(ctx.secondsLeft <= 2);
+          }
+
+          if (ctx.secondsLeft === 0) {
+            finishYellowSpeakingEarly();
+          }
+        }
+      }, 1000);
+    }
+
+    function finishYellowSpeakingEarly() {
+      const ctx = currentModalCtx;
+      if (!ctx) return;
+      clearModalTimer();
+      ctx.yellowFinished = true;
+      SoundEngine.playStarChord();
+      const postPanel = document.getElementById("yellowPostPanel");
+      if (postPanel) {
+        postPanel.classList.add("visible");
+        postPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      const startBtn = document.getElementById("yellowStartBtn");
+      if (startBtn) startBtn.disabled = true;
+    }
+
+    function selectYellowSpeakerScore(choiceKey, newPoints) {
+      const ctx = currentModalCtx;
+      if (!ctx) return;
+      const player = gameState.players[ctx.playerIndex];
+
+      // Replace previous choice cleanly using delta so clicking another option never double-counts
+      const delta = newPoints - ctx.yellowSpeakerPoints;
+      player.score = Math.max(0, roundHalf(player.score + delta));
+      ctx.yellowSpeakerPoints = newPoints;
+      ctx.yellowSpeakerChoice = choiceKey;
+
+      SoundEngine.playStarChord();
+      renderPlayersBar();
+      renderModalBody();
+      saveState();
+    }
+
+    function toggleFollowupBonus(targetPlayerIdx) {
+      const ctx = currentModalCtx;
+      if (!ctx) return;
+      const targetPlayer = gameState.players[targetPlayerIdx];
+      if (!targetPlayer) return;
+
+      const alreadyAwarded = !!ctx.yellowFollowups[targetPlayerIdx];
+      if (alreadyAwarded) {
+        ctx.yellowFollowups[targetPlayerIdx] = false;
+        targetPlayer.score = Math.max(0, roundHalf(targetPlayer.score - 0.5));
+      } else {
+        ctx.yellowFollowups[targetPlayerIdx] = true;
+        targetPlayer.score = roundHalf(targetPlayer.score + 0.5);
+        SoundEngine.playStarChord();
+      }
+
+      const btn = document.getElementById("followupBtn-" + targetPlayerIdx);
+      if (btn) {
+        const nowAwarded = ctx.yellowFollowups[targetPlayerIdx];
+        btn.classList.toggle("awarded", nowAwarded);
+        btn.textContent = nowAwarded
+          ? "✅ +0,5 ★ připsáno (" + targetPlayer.name + ")"
+          : "+0,5 ★ " + targetPlayer.name;
+      }
+
+      renderPlayersBar();
+      saveState();
+    }
+
+    /* CLOSE MODAL & ADVANCE TURN */
+    function closeChallengeModal(advanceTurn = true) {
+      clearModalTimer();
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      const wasSundayEvening = currentModalCtx && currentModalCtx.reachedSundayEvening;
+      const finishedPlayer = currentModalCtx ? gameState.players[currentModalCtx.playerIndex] : null;
+
+      document.getElementById("challengeModal").classList.remove("open");
+      currentModalCtx = null;
+
+      if (advanceTurn) {
+        if (wasSundayEvening && finishedPlayer) {
+          openLapChoiceModal(finishedPlayer);
+        } else {
+          advanceToNextPlayer();
+        }
+      }
+    }
+
+    function advanceToNextPlayer() {
+      gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.players.length;
+      renderBoardScreen();
+      saveState();
+    }
+
+    function openLapChoiceModal(player) {
+      const txt = document.getElementById("lapChoiceText");
+      const lapInfo = gameState.mode === "2rounds"
+        ? (player.lap >= 2
+          ? player.name + " právě dokončila 2. kolo na políčku Sunday Evening! Můžete rovnou spustit finále Sunday Jackpot."
+          : player.name + " dokončila 1. kolo na políčku Sunday Evening. Chcete pokračovat do 2. kola od Monday Morning, nebo už spustit finále?")
+        : player.name + " dorazila na políčko Sunday Evening (21)! Chcete spustit velké finále Sunday Jackpot, nebo pokračovat do dalšího kola týdnem?";
+      txt.textContent = lapInfo;
+      document.getElementById("lapChoiceModal").classList.add("open");
+    }
+
+    function chooseJackpotFromLapModal() {
+      document.getElementById("lapChoiceModal").classList.remove("open");
+      openSundayJackpot();
+    }
+
+    function chooseContinueNextLap() {
+      document.getElementById("lapChoiceModal").classList.remove("open");
+      advanceToNextPlayer();
+    }
+
+    /* =====================================================================
+       11. WEB SPEECH API (en-GB PRONUNCIATION)
+       ===================================================================== */
+    function speakEnglishText(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("Tento prohlížeč nepodporuje Web Speech API pro čtení výslovnosti.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-GB";
+      utter.rate = 0.88;
+      const voices = window.speechSynthesis.getVoices();
+      const gbVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en-gb"))
+        || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      if (gbVoice) utter.voice = gbVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrentChallenge() {
+      const ctx = currentModalCtx;
+      if (!ctx) return;
+      const q = ctx.question;
+      const cat = ctx.tile.category;
+
+      if (cat === "blue") {
+        const text = ctx.answered
+          ? buildCompletedBlueSentence(q)
+          : q.sentence.replace(/_____/g, "blank");
+        speakEnglishText(text);
+      } else if (cat === "green") {
+        const text = ctx.solutionVisible
+          ? q.sampleAnswer
+          : (q.person + ". " + q.timeFreq.replace("/", ",") + ". " + q.activity + ".");
+        speakEnglishText(text);
+      } else if (cat === "yellow") {
+        speakEnglishText(q.question);
+      } else if (cat === "purple") {
+        if (q.type === "riddle") {
+          speakEnglishText(ctx.solutionVisible ? (q.prompt + " " + q.sampleAnswer) : q.prompt);
+        } else {
+          const text = ctx.solutionVisible
+            ? q.sampleAnswer
+            : q.items.map((it) => it.item + ", " + it.owner).join(". ");
+          speakEnglishText(text);
+        }
+      }
+    }
+
+    /* =====================================================================
+       12. MISTAKE LOGGING
+       ===================================================================== */
+    function logMistake(entry) {
+      const duplicate = gameState.mistakes.some(
+        (m) => m.prompt === entry.prompt && m.solution === entry.solution
+      );
+      if (!duplicate) {
+        gameState.mistakes.push(entry);
+      }
+    }
+
+    /* =====================================================================
+       13. PHASE 3: SUNDAY JACKPOT FINALE
+       ===================================================================== */
+    function openSundayJackpot() {
+      closeChallengeModal(false);
+      gameState.players.forEach((p) => {
+        if (typeof gameState.jackpotScores[p.id] !== "number") {
+          gameState.jackpotScores[p.id] = 0;
+        }
+      });
+      switchScreen("jackpot");
+      startJackpotTimer();
+    }
+
+    function renderJackpotScreen() {
+      const list = document.getElementById("jackpotList");
+      list.innerHTML = "";
+
+      gameState.bank.jackpot.forEach((item, idx) => {
+        const isRev = gameState.jackpotRevealed.includes(item.id);
+        const div = document.createElement("div");
+        div.className = "jackpot-item";
+        div.innerHTML = `
+          <div class="jackpot-sentence-row">
+            <div class="jackpot-sentence">${idx + 1}. ${escapeHtml(item.wrongSentence)}</div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline" style="padding:6px 10px;font-size:0.85rem;"
+                      onclick="speakEnglishText('${escapeHtml(isRev ? item.correction : item.wrongSentence).replace(/'/g, "\\'")}')">
+                🔊
+              </button>
+              <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85rem;"
+                      onclick="toggleSingleJackpotFix('${item.id}')">
+                ${isRev ? "Skrýt" : "🔍 Odhalit"}
+              </button>
+            </div>
+          </div>
+          <div class="jackpot-fix ${isRev ? "visible" : ""}" id="jfix-${item.id}">
+            ✅ Správně: <strong>${escapeHtml(item.correction)}</strong><br>
+            <span style="font-weight:500;color:var(--navy);">💡 ${escapeHtml(item.explanationCZ)}</span>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      const grid = document.getElementById("jackpotScoringGrid");
+      grid.innerHTML = "";
+
+      gameState.players.forEach((p) => {
+        const selectedVal = gameState.jackpotScores[p.id] || 0;
+        const card = document.createElement("div");
+        card.className = "jackpot-player-score";
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="pawn-mini" style="background:${p.color}">${escapeHtml(getPawnBadgeText(p))}</div>
+              <strong>${escapeHtml(p.name)}</strong>
+            </div>
+            <span style="font-size:0.88rem;color:var(--navy-muted);">Aktuálně: <strong>${formatScore(p.score)} ★</strong></span>
+          </div>
+          <div class="score-num-btns">
+            ${[0, 1, 2, 3, 4, 5].map((n) => `
+              <button class="score-num-btn ${selectedVal === n ? "selected" : ""}"
+                      onclick="setJackpotPlayerScore('${p.id}', ${n})">+${n}</button>
+            `).join("")}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      updateJackpotClockDisplay();
+    }
+
+    function toggleSingleJackpotFix(id) {
+      if (gameState.jackpotRevealed.includes(id)) {
+        gameState.jackpotRevealed = gameState.jackpotRevealed.filter((x) => x !== id);
+      } else {
+        gameState.jackpotRevealed.push(id);
+        SoundEngine.playWoodTap(580);
+      }
+      renderJackpotScreen();
+      saveState();
+    }
+
+    function revealAllJackpotFixes() {
+      gameState.jackpotRevealed = gameState.bank.jackpot.map((x) => x.id);
+      clearJackpotTimer();
+      document.getElementById("jackpotTimerBtn").textContent = "▶️ Spustit";
+      SoundEngine.playStarChord();
+      renderJackpotScreen();
+      saveState();
+    }
+
+    function setJackpotPlayerScore(playerId, val) {
+      gameState.jackpotScores[playerId] = val;
+      SoundEngine.playWoodTap(500 + val * 30);
+      renderJackpotScreen();
+      saveState();
+    }
+
+    function updateJackpotClockDisplay() {
+      const m = Math.floor(gameState.jackpotSecondsLeft / 60);
+      const s = gameState.jackpotSecondsLeft % 60;
+      document.getElementById("jackpotClock").textContent =
+        String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function startJackpotTimer() {
+      clearJackpotTimer();
+      document.getElementById("jackpotTimerBtn").textContent = "⏸️ Pauza";
+      jackpotTimerId = setInterval(() => {
+        if (gameState.jackpotSecondsLeft > 0) {
+          gameState.jackpotSecondsLeft -= 1;
+          updateJackpotClockDisplay();
+          if (gameState.jackpotSecondsLeft > 0 && gameState.jackpotSecondsLeft <= 5) {
+            SoundEngine.playTick(true);
+          }
+          if (gameState.jackpotSecondsLeft === 0) {
+            clearJackpotTimer();
+            SoundEngine.playStarChord();
+            document.getElementById("jackpotTimerBtn").textContent = "▶️ Spustit";
+          }
+        }
+      }, 1000);
+    }
+
+    function toggleJackpotTimer() {
+      if (jackpotTimerId !== null) {
+        clearJackpotTimer();
+        document.getElementById("jackpotTimerBtn").textContent = "▶️ Pokračovat";
+      } else {
+        if (gameState.jackpotSecondsLeft <= 0) gameState.jackpotSecondsLeft = 180;
+        startJackpotTimer();
+      }
+    }
+
+    function resetJackpotTimer() {
+      clearJackpotTimer();
+      gameState.jackpotSecondsLeft = 180;
+      updateJackpotClockDisplay();
+      startJackpotTimer();
+    }
+
+    function returnToBoardFromJackpot() {
+      clearJackpotTimer();
+      switchScreen("board");
+    }
+
+    function finishJackpotAndAnnounceWinner() {
+      clearJackpotTimer();
+      gameState.players.forEach((p) => {
+        const bonus = gameState.jackpotScores[p.id] || 0;
+        p.score = roundHalf(p.score + bonus);
+      });
+      // Reset jackpot scores after applying so reloading winner screen doesn't double-apply
+      gameState.jackpotScores = {};
+      saveState();
+      switchScreen("winner");
+      SoundEngine.playFanfare();
+      launchConfetti();
+    }
+
+    /* =====================================================================
+       14. PHASE 4: WINNER SCREEN, RECAP & ELEGANT CONFETTI
+       ===================================================================== */
+    function renderWinnerScreen() {
+      const sorted = gameState.players
+        .slice()
+        .sort((a, b) => b.score - a.score);
+
+      const topScore = sorted[0] ? sorted[0].score : 0;
+      const winners = sorted.filter((p) => p.score === topScore);
+      const winnerNames = winners.map((w) => w.name).join(" & ");
+
+      document.getElementById("winnerHeadline").textContent =
+        winners.length > 1
+          ? "Queens of the Busy Week: " + winnerNames
+          : "Queen of the Busy Week: " + winnerNames;
+      document.getElementById("winnerSubtext").textContent =
+        "Gratulujeme! Vítězné skóre týdne: " + formatScore(topScore) + " ★";
+
+      const podium = document.getElementById("podiumList");
+      podium.innerHTML = "";
+
+      const medals = ["🥇", "🥈", "🥉", "🏅", "🏅", "🏅"];
+      let currentRank = 1;
+
+      sorted.forEach((p, idx) => {
+        if (idx > 0 && p.score < sorted[idx - 1].score) {
+          currentRank = idx + 1;
+        }
+        const row = document.createElement("div");
+        row.className = "podium-row" + (currentRank === 1 ? " rank-1" : "");
+        const titleNote = currentRank === 1 ? " · Queen of the Busy Week" : "";
+
+        row.innerHTML = `
+          <div class="podium-left">
+            <div class="rank-medal">${medals[currentRank - 1] || "🏅"}</div>
+            <div class="pawn-mini" style="background:${p.color}">${escapeHtml(getPawnBadgeText(p))}</div>
+            <div>
+              <div style="font-weight:800;font-size:1.12rem;">${escapeHtml(p.name)}</div>
+              <div style="font-size:0.86rem;color:var(--navy-muted);">${currentRank}. místo${titleNote}</div>
+            </div>
+          </div>
+          <div class="score-value" style="font-size:1.2rem;padding:6px 14px;">${formatScore(p.score)} ★</div>
+        `;
+        podium.appendChild(row);
+      });
+
+      const recap = document.getElementById("recapContent");
+      recap.innerHTML = "";
+
+      if (gameState.mistakes.length > 0) {
+        const h3a = document.createElement("h3");
+        h3a.textContent = "📌 Věty, které dnes daly zabrat během hry (" + gameState.mistakes.length + ")";
+        recap.appendChild(h3a);
+
+        gameState.mistakes.forEach((m) => {
+          const item = document.createElement("div");
+          item.className = "mistake-item";
+          item.innerHTML = `
+            <div class="mistake-cat">${escapeHtml(m.category)} · ${escapeHtml(m.playerName)}</div>
+            <div class="mistake-prompt">Zadání: ${escapeHtml(m.prompt)}</div>
+            <div class="mistake-solution">✅ Správně: ${escapeHtml(m.solution)}</div>
+            <div style="font-size:0.92rem;color:var(--navy-muted);margin-top:3px;">💡 ${escapeHtml(m.explanation)}</div>
+          `;
+          recap.appendChild(item);
+        });
+      } else {
+        const emptyNote = document.createElement("p");
+        emptyNote.style.color = "var(--sage-dark)";
+        emptyNote.style.fontWeight = "600";
+        emptyNote.textContent = "🌟 Během základní hry nebyly zaznamenány žádné chyby – skvělá práce!";
+        recap.appendChild(emptyNote);
+      }
+
+      const h3b = document.createElement("h3");
+      h3b.style.marginTop = "22px";
+      h3b.textContent = "🏆 5 finálních vět ze Sunday Jackpotu";
+      recap.appendChild(h3b);
+
+      gameState.bank.jackpot.forEach((j, idx) => {
+        const item = document.createElement("div");
+        item.className = "mistake-item jackpot-recap-item";
+        item.innerHTML = `
+          <div class="mistake-cat">Sunday Jackpot #${idx + 1}</div>
+          <div class="mistake-prompt" style="text-decoration:line-through;opacity:0.75;">${escapeHtml(j.wrongSentence)}</div>
+          <div class="mistake-solution">✅ ${escapeHtml(j.correction)}</div>
+          <div style="font-size:0.92rem;color:var(--navy-muted);margin-top:3px;">💡 ${escapeHtml(j.explanationCZ)}</div>
+        `;
+        recap.appendChild(item);
+      });
+    }
+
+    let confettiAnimId = null;
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      canvas.style.display = "block";
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext("2d");
+
+      const palette = ["#C9A24B", "#2E5A4C", "#C86D51", "#1F2D3D", "#E5C87B", "#6A497A"];
+      const pieces = [];
+      for (let i = 0; i < 95; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.6,
+          w: 7 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 1.8,
+          vy: 1.5 + Math.random() * 2.4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.12,
+          color: palette[i % palette.length]
+        });
+      }
+
+      let frame = 0;
+      function draw() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = frame > 260 ? Math.max(0, 1 - (frame - 260) / 80) : 0.88;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (frame < 340) {
+          confettiAnimId = requestAnimationFrame(draw);
+        } else {
+          stopConfetti();
+        }
+      }
+
+      stopConfetti();
+      canvas.style.display = "block";
+      confettiAnimId = requestAnimationFrame(draw);
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId !== null) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = document.getElementById("confettiCanvas");
+      if (canvas) {
+        canvas.style.display = "none";
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /* =====================================================================
+       15. JSON QUESTION BANK EDITOR
+       ===================================================================== */
+    function openJsonEditor() {
+      document.getElementById("jsonEditorTextarea").value = JSON.stringify(gameState.bank, null, 2);
+      document.getElementById("jsonEditorStatus").textContent = "";
+      document.getElementById("jsonEditorModal").classList.add("open");
+    }
+
+    function closeJsonEditor() {
+      document.getElementById("jsonEditorModal").classList.remove("open");
+    }
+
+    function saveJsonBank() {
+      const status = document.getElementById("jsonEditorStatus");
+      try {
+        const parsed = JSON.parse(document.getElementById("jsonEditorTextarea").value);
+        const requiredKeys = ["blue", "green", "yellow", "purple", "jackpot"];
+        for (const k of requiredKeys) {
+          if (!Array.isArray(parsed[k]) || parsed[k].length === 0) {
+            throw new Error("Kategorie \"" + k + "\" musí být neprázdné pole.");
+          }
+        }
+        gameState.bank = parsed;
+        saveState();
+        status.style.color = "var(--sage-dark)";
+        status.textContent = "✅ Databáze byla úspěšně uložena!";
+        setTimeout(() => {
+          closeJsonEditor();
+          if (gameState.screen === "jackpot") renderJackpotScreen();
+        }, 650);
+      } catch (err) {
+        status.style.color = "var(--terracotta)";
+        status.textContent = "❌ Chyba v JSON formátu: " + err.message;
+      }
+    }
+
+    function resetDefaultBank() {
+      if (!confirm("Obnovit všech 59 výchozích otázek?")) return;
+      gameState.bank = deepClone(DEFAULT_BANK);
+      gameState.usedQuestions = { blue: [], green: [], yellow: [], purple: [] };
+      document.getElementById("jsonEditorTextarea").value = JSON.stringify(gameState.bank, null, 2);
+      const status = document.getElementById("jsonEditorStatus");
+      status.style.color = "var(--sage-dark)";
+      status.textContent = "✅ Obnovena výchozí databáze (59 karet).";
+      saveState();
+    }
+
+    /* =====================================================================
+       16. INITIALIZATION
+       ===================================================================== */
+    function initApp() {
+      gameState = loadState();
+      SoundEngine.enabled = gameState.soundEnabled;
+      updateSoundButton();
+      renderLessonTimer();
+
+      if (gameState.lessonTimerRunning && gameState.screen !== "lobby") {
+        startLessonTimerInterval();
+      }
+
+      if (window.speechSynthesis) {
+        window.speechSynthesis.getVoices();
+      }
+
+      switchScreen(gameState.screen || "lobby");
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
